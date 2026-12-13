@@ -1,0 +1,13 @@
+MODE webdav2077 egress-check
+WEBDAV 2077 pw=Rz9... code=302 len=0 b''
+WEBDAV 2077 pw=Q5p... code=302 len=0 b''
+WEBDAV 2077 pw=d@3... code=302 len=0 b''
+WEBDAV 2077 pw=vuH... code=302 len=0 b''
+WEBDAV 2077 pw=vuH... code=302 len=0 b''
+WEBDAV 2077 pw=F0@... code=302 len=0 b''
+WEBDAV 2077 pw=P5)... code=302 len=0 b''
+WEBDAV 2077 pw=]5p... code=302 len=0 b''
+WEBDAV 2077 pw=2P)... code=302 len=0 b''
+WEBDAV 2077 pw=(1k... code=302 len=0 b''
+WEBDAV 2077 pw=856... code=302 len=0 b''
+WEBDAV 2077 pw=3@p... code=302 len=0 b''
