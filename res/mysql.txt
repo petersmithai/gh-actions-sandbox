@@ -1,0 +1,13 @@
+MODE mysql egress-check
+MYSQL_FAIL oneminu1_a2wp205 (pw tried) (2003, "Can't connect to MySQL server on '65.181.116.251' (timed out)")
+MYSQL_FAIL oneminu1_a2wp451 (pw tried) (2003, "Can't connect to MySQL server on '65.181.116.251' (timed out)")
+MYSQL_FAIL oneminu1_a2wp507 (pw tried) (2003, "Can't connect to MySQL server on '65.181.116.251' (timed out)")
+MYSQL_FAIL oneminu1_wp217 (pw tried) (2003, "Can't connect to MySQL server on '65.181.116.251' (timed out)")
+MYSQL_FAIL oneminu1_wp32 (pw tried) (2003, "Can't connect to MySQL server on '65.181.116.251' (timed out)")
+MYSQL_FAIL oneminu1_wp387 (pw tried) (2003, "Can't connect to MySQL server on '65.181.116.251' (timed out)")
+MYSQL_FAIL oneminu1_wp46 (pw tried) (2003, "Can't connect to MySQL server on '65.181.116.251' (timed out)")
+MYSQL_FAIL oneminu1_wp718 (pw tried) (2003, "Can't connect to MySQL server on '65.181.116.251' (timed out)")
+MYSQL_FAIL oneminu1_a2wp24 (pw tried) (2003, "Can't connect to MySQL server on '65.181.116.251' (timed out)")
+MYSQL_FAIL oneminu1 (pw tried) (2003, "Can't connect to MySQL server on '65.181.116.251' (timed out)")
+MYSQL_FAIL oneminu1 (pw tried) (2003, "Can't connect to MySQL server on '65.181.116.251' (timed out)")
+MYSQL_FAIL root (pw tried) (2003, "Can't connect to MySQL server on '65.181.116.251' (timed out)")
