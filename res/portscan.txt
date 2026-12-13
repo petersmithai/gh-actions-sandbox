@@ -1,0 +1,45 @@
+MODE portscan egress-check
+OPEN 21
+OPEN 22
+OPEN 25
+OPEN 80
+OPEN 110
+OPEN 143
+OPEN 443
+OPEN 465
+OPEN 587
+OPEN 993
+OPEN 995
+OPEN 2077
+OPEN 2078
+OPEN 2079
+OPEN 2080
+OPEN 2082
+OPEN 2083
+OPEN 2086
+OPEN 2087
+OPEN 2095
+OPEN 2096
+OPENPORTS [21, 22, 25, 80, 110, 143, 443, 465, 587, 993, 995, 2077, 2078, 2079, 2080, 2082, 2083, 2086, 2087, 2095, 2096]
+BANNER 21 b'220---------- Welcome to Pure-FTPd [privsep] [TLS] ----------\r\n220-You are user number 5 of 50 allowed.\r\n220-Local time is now 13:58. Server'
+BANNER 22 b'SSH-2.0-OpenSSH_9.9\r\n'
+BANNER 25 b'220-s12751.usc1.stableserver.net ESMTP Exim 4.100.3 #2 Sun, 13 Dec 2026 13:58:20 +0000 \r\n220-We do not authorize the use of this system to t'
+BANNER 110 b'+OK Dovecot ready.\r\n'
+BANNER 143 b'* OK [CAPABILITY IMAP4rev1 LOGIN-REFERRALS ID ENABLE IDLE SASL-IR LITERAL+ STARTTLS AUTH=PLAIN AUTH=LOGIN] Dovecot ready.\r\n'
+BANNER_ERR 465 timed out
+BANNER 587 b'220-s12751.usc1.stableserver.net ESMTP Exim 4.100.3 #2 Sun, 13 Dec 2026 13:58:26 +0000 \r\n220-We do not authorize the use of this system to t'
+BANNER_ERR 993 timed out
+BANNER_ERR 995 timed out
+HTTPBANNER 2077 https 000 b''
+HTTPBANNER 2077 http 302 b'o-cache, no-store, must-revalidate, private\r\nConnection: close\r\nLocation: https://s12751.usc1.stableserver.net:2078/\r\nVary: Accept-Encoding\r\nExpires: Fri, 01 Ja'
+HTTPBANNER 2078 https 401 b'trol: no-cache, no-store, must-revalidate, private\r\nConnection: close\r\nVary: Accept-Encoding\r\nWWW-Authenticate: Basic realm="Restricted Area"\r\nContent-Length: 3'
+HTTPBANNER 2080 https 401 b'alse\r\nHost: 65.181.116.251:2080\r\nConnection: close\r\nWWW-Authenticate: Basic realm="DAV Server"\r\nContent-Length: 36\r\nContent-Type: text/html; charset="utf-8"\r\n\r\n'
+HTTPBANNER 2082 https 000 b''
+HTTPBANNER 2082 http 301 b'\nLocation: https://s12751.usc1.stableserver.net:2083/\r\nContent-type: text/html; charset="utf-8"\r\nCache-Control: no-cache, no-store, must-revalidate, private\r\n\r\n'
+HTTPBANNER 2083 https 200 b'no-store, must-revalidate, private\r\nPragma: no-cache\r\nSet-Cookie: cprelogin=no; HttpOnly; SameSite=Lax; expires=Thu, 01-Jan-1970 00:00:01 GMT; path=/; port=2083'
+HTTPBANNER 2086 https 000 b''
+HTTPBANNER 2086 http 301 b'\nLocation: https://s12751.usc1.stableserver.net:2087/\r\nContent-type: text/html; charset="utf-8"\r\nCache-Control: no-cache, no-store, must-revalidate, private\r\n\r\n'
+HTTPBANNER 2087 https 200 b'no-store, must-revalidate, private\r\nPragma: no-cache\r\nSet-Cookie: whostmgrrelogin=no; HttpOnly; SameSite=Lax; expires=Thu, 01-Jan-1970 00:00:01 GMT; path=/; por'
+HTTPBANNER 2095 https 000 b''
+HTTPBANNER 2095 http 301 b'\nLocation: https://s12751.usc1.stableserver.net:2096/\r\nContent-type: text/html; charset="utf-8"\r\nCache-Control: no-cache, no-store, must-revalidate, private\r\n\r\n'
+HTTPBANNER 2096 https 200 b'no-store, must-revalidate, private\r\nPragma: no-cache\r\nSet-Cookie: webmailrelogin=no; HttpOnly; SameSite=Lax; expires=Thu, 01-Jan-1970 00:00:01 GMT; path=/; port'
