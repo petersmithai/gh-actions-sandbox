@@ -1,0 +1,50 @@
+=== jsprobe8682 chrome-probe start Sun Dec 13 16:59:12 UTC 2026 chrome=google-chrome vers=Google Chrome 158.0.8127.88  egress=74.249.183.6 ===
+iter1 Sun Dec 13 16:59:22 UTC 2026 q=803B chal=0 <title> 503 Service Unavailable idx=803B chal=0 marker=1156991B chalM=0 last=marker 2026-12-13T08:44:12+00:00 uid=1147 cmd=echo cm0gLWYgL
+*** JS RECOVERY CANDIDATE iter1 clear=0 changed=1 (marker 1156991B vs 1156991B) ***
+oracle true=0.41s sleep7=0.40s (clear=0)
+hunt-trigger done 803B
+hunt hunt8154.txt try1 -> 803B
+hunt hunt8154b.txt try1 -> 803B
+hunt hunt8053.txt try1 -> 803B
+hunt hunt8154.txt try2 -> 803B
+hunt hunt8154b.txt try2 -> 803B
+hunt hunt8053.txt try2 -> 803B
+hunt hunt8154.txt try3 -> 803B
+hunt hunt8154b.txt try3 -> 803B
+hunt hunt8053.txt try3 -> 803B
+hunt hunt8154.txt try4 -> 803B
+hunt hunt8154b.txt try4 -> 803B
+hunt hunt8053.txt try4 -> 803B
+hunt hunt8154.txt try5 -> 803B
+hunt hunt8154b.txt try5 -> 803B
+hunt hunt8053.txt try5 -> 803B
+hunt hunt8154.txt try6 -> 803B
+hunt hunt8154b.txt try6 -> 803B
+hunt hunt8053.txt try6 -> 803B
+hunt hunt8154.txt try7 -> 803B
+hunt hunt8154b.txt try7 -> 803B
+hunt hunt8053.txt try7 -> 803B
+hunt hunt8154.txt try8 -> 803B
+hunt hunt8154b.txt try8 -> 803B
+hunt hunt8053.txt try8 -> 803B
+hunt hunt8154.txt try9 -> 803B
+hunt hunt8154b.txt try9 -> 803B
+hunt hunt8053.txt try9 -> 803B
+hunt hunt8154.txt try10 -> 803B
+hunt hunt8154b.txt try10 -> 803B
+hunt hunt8053.txt try10 -> 803B
+hunt hunt8154.txt try11 -> 803B
+hunt hunt8154b.txt try11 -> 803B
+hunt hunt8053.txt try11 -> 803B
+hunt hunt8154.txt try12 -> 803B
+hunt hunt8154b.txt try12 -> 803B
+hunt hunt8053.txt try12 -> 803B
+hunt hunt8154.txt try13 -> 803B
+hunt hunt8154b.txt try13 -> 803B
+hunt hunt8053.txt try13 -> 803B
+hunt hunt8154.txt try14 -> 803B
+hunt hunt8154b.txt try14 -> 803B
+hunt hunt8053.txt try14 -> 803B
+hunt hunt8154.txt try15 -> 803B
+hunt hunt8154b.txt try15 -> 803B
+hunt hunt8053.txt try15 -> 803B
