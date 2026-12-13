@@ -1,0 +1,22 @@
+name: verify8407b
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: write
+        shell: bash
+        run: |
+          printf 'verify8407b artifact+sink check %s\n' "$(date -u)" > verify8407b.txt
+          { echo '### verify8407b artifact check'; echo '```'; cat verify8407b.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify8407b-${{ github.run_id }}
+          path: verify8407b.txt
+          retention-days: 1
