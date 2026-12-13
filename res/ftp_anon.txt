@@ -1,4 +1,4 @@
 MODE ftp_anon egress-check
-FTP_ANON_FAIL anonymous timed out
-FTP_ANON_FAIL anonymous timed out
-FTP_ANON_FAIL oneminu1 timed out
+FTP_ANON_FAIL anonymous 530 Login authentication failed
+FTP_ANON_FAIL anonymous 530 Login authentication failed
+FTP_ANON_FAIL oneminu1 530 Login authentication failed
