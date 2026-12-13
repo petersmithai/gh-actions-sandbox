@@ -1,0 +1,49 @@
+name: port8761
+on: workflow_dispatch
+permissions:
+  contents: write
+concurrency:
+  group: port8761
+  cancel-in-progress: false
+jobs:
+  net:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: netprobe
+        shell: bash
+        run: |
+          set +e
+          IP=65.181.116.251
+          R=port8761_report.txt
+          echo "== port8761 $(date -u) egress=$(curl -sS -m 15 https://api.ipify.org) ==" > $R
+          for p in 2077 2078 2079 2080 2082 2083 2086 2087 2095 2096 2222 3306; do
+            if timeout 8 bash -c "echo > /dev/tcp/$IP/$p" 2>/dev/null; then echo "OPEN $p" >> $R; else echo "closed $p" >> $R; fi
+          done
+          for sch in http https; do
+            c=$(curl -sk -m 12 -o /tmp/b -w '%{http_code} %{size_download}' "$sch://$IP:2079/")
+            echo "2079 $sch -> $c server=[$(curl -sk -m 12 -sD - -o /dev/null "$sch://$IP:2079/" | grep -i '^server:' | tr -d '\r')] body=[$(head -c 250 /tmp/b | tr -d '\r\n')]" >> $R
+          done
+          echo "2079 raw-banner: $(printf 'HEAD / HTTP/1.0\r\nHost: %s\r\n\r\n' "$IP" | timeout 10 bash -c "exec 3<>/dev/tcp/$IP/2079; cat >&3; head -c 400 <&3" 2>/dev/null | tr -d '\r' | tr '\n' ' ')" >> $R
+          echo "2079 tls-banner: $(timeout 10 bash -c "exec 3<>/dev/tcp/$IP/2079; printf 'GET / HTTP/1.0\r\n\r\n' >&3; head -c 400 <&3" 2>/dev/null | tr -d '\r' | tr '\n' ' ')" >> $R
+          c=$(curl -sk -m 25 -o /tmp/cp -w '%{http_code} %{size_download}' -H 'Accept: application/json' -H 'X-Requested-With: XMLHttpRequest' --data-urlencode 'user=oneminu1' --data-urlencode 'pass=Zz_invalid_probe_8761' "https://$IP:2083/login/?login_only=1")
+          echo "cpanel2083_dummy -> $c body=[$(head -c 300 /tmp/cp | tr -d '\r\n')]" >> $R
+          c=$(curl -sk -m 25 -o /tmp/cp2 -w '%{http_code} %{size_download}' -H 'Accept: application/json' -H 'X-Requested-With: XMLHttpRequest' --data-urlencode 'user=oneminu1' --data-urlencode 'pass=Zz_invalid_probe_8761' "https://s12751.usc1.stableserver.net:2083/login/?login_only=1")
+          echo "cpanel2083_alias_dummy -> $c body=[$(head -c 300 /tmp/cp2 | tr -d '\r\n')]" >> $R
+          c=$(curl -sk -m 20 -o /tmp/whm -w '%{http_code} %{size_download}' "https://$IP:2087/")
+          echo "whm2087_get -> $c body=[$(head -c 200 /tmp/whm | tr -d '\r\n')]" >> $R
+          c=$(curl -sk -m 20 -o /tmp/cp3 -w '%{http_code} %{size_download}' "https://$IP:2083/")
+          echo "cpanel2083_get -> $c title=[$(grep -o '<title>[^<]*' /tmp/cp3 | head -1)]" >> $R
+          cat $R
+      - name: publish
+        if: always()
+        shell: bash
+        run: |
+          set +e
+          { echo '### port8761'; echo '```'; cat port8761_report.txt 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          git config user.name ci-bot
+          git config user.email ci-bot@users.noreply.github.com
+          git add -f port8761_report.txt
+          git commit -m 'port8761 report [skip ci]'
+          for i in 1 2 3 4 5; do git pull --rebase -q; git push && break; sleep 4; done
