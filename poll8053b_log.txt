@@ -1,11 +1,84 @@
-=== poll8053b depth=5 start Sun Dec 13 16:09:10 UTC 2026 egress=4.242.195.206 ===
-depth5 iter1 Sun Dec 13 16:09:11 UTC 2026 conormartin/?a=1 -> 503 (807B) ; alias -> 503
-depth5 iter2 Sun Dec 13 16:11:06 UTC 2026 conormartin/?a=1 -> 503 (807B) ; alias -> 503
-depth5 iter3 Sun Dec 13 16:13:02 UTC 2026 conormartin/?a=1 -> 503 (807B) ; alias -> 503
-depth5 iter4 Sun Dec 13 16:14:57 UTC 2026 conormartin/?a=1 -> 503 (807B) ; alias -> 503
-depth5 iter5 Sun Dec 13 16:16:52 UTC 2026 conormartin/?a=1 -> 503 (807B) ; alias -> 503
-depth5 iter6 Sun Dec 13 16:18:48 UTC 2026 conormartin/?a=1 -> 503 (807B) ; alias -> 503
-depth5 iter7 Sun Dec 13 16:20:43 UTC 2026 conormartin/?a=1 -> 503 (807B) ; alias -> 503
-depth5 iter8 Sun Dec 13 16:22:38 UTC 2026 conormartin/?a=1 -> 503 (807B) ; alias -> 503
-depth5 iter9 Sun Dec 13 16:24:34 UTC 2026 conormartin/?a=1 -> 503 (807B) ; alias -> 503
-STATUS=PENDING depth=5 Sun Dec 13 16:26:29 UTC 2026
+=== poll8053b depth=6 start Sun Dec 13 16:37:41 UTC 2026 egress=3.41.210.136 ===
+depth6 iter1 Sun Dec 13 16:37:41 UTC 2026 conormartin/?a=1 -> 200 (12142B) ; alias -> 200
+*** DYNAMIC RECOVERED depth6 iter1 (code=200 alias=200) ***
+oracle-true -> 200 t=0.125841
+oracle-sleep7 -> 200 t=0.119862
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <script nonce="QsKtu2hrxYA1aw4SxX3eig==">
+      (function(){
+          setTimeout(function(){
+              window.location.reload();
+          }, 5000);
+      }())
+  </script>
+  <link rel="icon" href="data:,">
+  <title>One moment, please...</title>
+  <style nonce="QsKtu2hrxYA1aw4SxX3eig==">
+.spinner {
+    -webkit-animation: spin 1s ease-out;
+    animation: sp
+hunt-trigger -> 200 12184
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <script nonce="tR+BAUWnxbEXB60qLFbFGg==">
+      (function(){
+          setTimeout(function(){
+              window.location.reload();
+          }, 5000);
+      }())
+  </script>
+  <link rel="icon" href="data:,">
+  <title>One moment, please...</title>
+  <style nonce="tR+BAUWnxbEXB60qLFbFGg==">
+.spinner {
+    -webkit-animation: spin 1s ease-out;
+    animation: spin 1s ease-out;
+}
+@keyframes spin {
+    0% {
+        -webkit-transform: rotate(0deg);
+        -moz-transform: rotate(0deg);
+        -ms-transform: rotate(0deg);
+        -o-transform: rotate(0deg);
+        transform: rotate(0deg);
+    }
+    100% {
+        -webkit-transform: rotate(360deg);
+        -moz-transform: rotate(360deg);
+        -ms-transform: rotate(360deg);
+        -o-transform: rotate(360deg);
+        transform: rotate(360deg);
+    }
+}
+#outer-container {
+    text-align: center;
+}
+#container {
+        display: inline-block;
+        height: 100px;
+    }
+#text {
+    float: left;
+    height: 100px;
+    line-height: 100px;
+    font-size: 3rem;
+    font-family: "Montserrat", sans-serif;
+
+fetch hunt try1 -> 200 12078
+fetch hunt try2 -> 200 12144
+fetch hunt try3 -> 200 12173
+fetch hunt try4 -> 200 12087
+fetch hunt try5 -> 200 12147
+fetch hunt try6 -> 200 12038
+fetch hunt try7 -> 200 12144
+fetch hunt try8 -> 200 12077
+fetch hunt try9 -> 200 12108
+fetch hunt try10 -> 200 12084
+STATUS=RECOVERED depth=6 Sun Dec 13 16:41:05 UTC 2026
