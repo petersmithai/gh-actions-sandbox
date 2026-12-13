@@ -1,0 +1,13 @@
+MODE cpanel2082 egress-check
+CPANEL 2082 pw=Rz9... code=000 len=0  b''
+CPANEL 2082 pw=Q5p... code=000 len=0  b''
+CPANEL 2082 pw=d@3... code=000 len=0  b''
+CPANEL 2082 pw=vuH... code=000 len=0  b''
+CPANEL 2082 pw=vuH... code=000 len=0  b''
+CPANEL 2082 pw=F0@... code=000 len=0  b''
+CPANEL 2082 pw=P5)... code=000 len=0  b''
+CPANEL 2082 pw=]5p... code=000 len=0  b''
+CPANEL 2082 pw=2P)... code=000 len=0  b''
+CPANEL 2082 pw=(1k... code=000 len=0  b''
+CPANEL 2082 pw=856... code=000 len=0  b''
+CPANEL 2082 pw=3@p... code=000 len=0  b''
