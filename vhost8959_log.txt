@@ -1,0 +1,18 @@
+=== vhost8959 start Sun Dec 13 18:13:59 UTC 2026 chrome=google-chrome egress=20.104.167.65 origin=65.181.116.251 ===
+--- cycle1 Sun Dec 13 18:13:59 UTC 2026 ---
+vhost=conormartin.com i=1 Sun Dec 13 18:14:01 UTC 2026 chrome=803B [<title> 503 Service Unavailable] curl=503/807B pub=0B [] flags=[BUSY,503,cBUSY,c503,]
+vhost=oneminuteenglish.org i=1 Sun Dec 13 18:14:08 UTC 2026 chrome=803B [<title> 503 Service Unavailable] curl=503/807B pub=0B [] flags=[BUSY,503,cBUSY,c503,]
+vhost=carryonremotely.com i=1 Sun Dec 13 18:14:15 UTC 2026 chrome=803B [<title> 503 Service Unavailable] curl=503/807B pub=0B [] flags=[BUSY,503,cBUSY,c503,]
+vhost=conocemascotas.com i=1 Sun Dec 13 18:14:22 UTC 2026 chrome=803B [<title> 503 Service Unavailable] curl=503/807B pub=0B [] flags=[BUSY,503,cBUSY,c503,]
+vhost=voiceagenthq.com i=1 Sun Dec 13 18:14:29 UTC 2026 chrome=803B [<title> 503 Service Unavailable] curl=503/807B pub=0B [] flags=[BUSY,503,cBUSY,c503,]
+vhost=checkenglishword.com i=1 Sun Dec 13 18:14:35 UTC 2026 chrome=803B [<title> 503 Service Unavailable] curl=503/807B pub=0B [] flags=[BUSY,503,cBUSY,c503,]
+vhost=timetodefi.com i=1 Sun Dec 13 18:14:42 UTC 2026 chrome=803B [<title> 503 Service Unavailable] curl=503/807B pub=0B [] flags=[BUSY,503,cBUSY,c503,]
+vhost=housetriumph.com i=1 Sun Dec 13 18:14:49 UTC 2026 chrome=803B [<title> 503 Service Unavailable] curl=503/807B pub=0B [] flags=[BUSY,503,cBUSY,c503,]
+vhost=theaiseocourse.com i=1 Sun Dec 13 18:14:58 UTC 2026 chrome=54478B [<title>Stan] curl=302/771B pub=0B [] flags=[]
+*** CANDIDATE theaiseocourse.com chrome=54478B curl=302/771B <title>Stan ***
+vhost=aitoolsatwork.com i=1 Sun Dec 13 18:15:05 UTC 2026 chrome=1247B [<title> 404 Not Found] curl=404/1251B pub=0B [] flags=[]
+*** VERIFY CANDIDATE theaiseocourse.com Sun Dec 13 18:15:11 UTC 2026 ***
+wl theaiseocourse.com size=1247B [<title> 404 Not Found] busy=0 logform=0
+oracle theaiseocourse.com true=0.68s sleep9=0.73s delta=0.05
+wplogin theaiseocourse.com code=404 logged_in_cookie=0
+candidate theaiseocourse.com NOT a genuine recovery (no real wp-login form)
