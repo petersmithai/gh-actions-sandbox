@@ -1,21 +1,21 @@
-== diag Sun Dec 13 15:08:42 UTC 2026 egress=172.134.243.148 ==
+== diag Sun Dec 13 15:55:22 UTC 2026 egress=128.203.199.146 ==
 marker_before: 200 1138807
-bare_GET_wp-login -> 200 12141 0.114183 | head=<!DOCTYPE html>	<html lang="en-US">	<head>	<meta http-equiv="Content-Type" content="tex
-GET_wp-login_action=login -> 503 807 0.069938 | head=<!DOCTYPE html><html style="height:100%"><head><meta name="viewport" content="width=dev
-POST_body_wp-login -> 503 807 0.121957 | head=<!DOCTYPE html><html style="height:100%"><head><meta name="viewport" content="width=dev
-POST_body_root -> 503 807 0.238671 | head=<!DOCTYPE html><html style="height:100%"><head><meta name="viewport" content="width=dev
-PATHINFO_wp-login_slash -> 503 807 0.110224 | head=<!DOCTYPE html><html style="height:100%"><head><meta name="viewport" content="width=dev
-PATHINFO_index_slash -> 503 807 0.098617 | head=<!DOCTYPE html><html style="height:100%"><head><meta name="viewport" content="width=dev
-PATHINFO_wp-login_semicolon -> 503 807 0.133826 | head=<!DOCTYPE html><html style="height:100%"><head><meta name="viewport" content="width=dev
-COOKIE_bare_wp-login -> 200 12141 0.133755 | head=<!DOCTYPE html>	<html lang="en-US">	<head>	<meta http-equiv="Content-Type" content="tex
-HEADER_OrigURL -> 200 140716 0.107302 | head=<!DOCTYPE html><html lang="en-US" prefix="og: https://ogp.me/ns#"><head><script data-no-op
-HEADER_RewriteURL -> 200 140716 0.198022 | head=<!DOCTYPE html><html lang="en-US" prefix="og: https://ogp.me/ns#"><head><script data-no-op
-HTTP10_no-qs_wp-login -> 200 12141 0.116413 | head=<!DOCTYPE html>	<html lang="en-US">	<head>	<meta http-equiv="Content-Type" content="tex
-vhost_oneminuteenglish -> 503 807 0.138380 | head=<!DOCTYPE html><html style="height:100%"><head><meta name="viewport" content="width=dev
-vhost_theaiseocourse -> 404 1251 0.092323 | head=<!DOCTYPE html><html style="height:100%"><head><meta name="viewport" content="width=dev
-vhost_aitoolsatwork -> 404 1251 0.059054 | head=<!DOCTYPE html><html style="height:100%"><head><meta name="viewport" content="width=dev
-default_vhost_s12751 -> 200 163 0.135727 | head=<html><head><META HTTP-EQUIV="Cache-control" CONTENT="no-cache"><META HTTP-EQUIV="refresh"
-http80_conormartin -> 503 807 0.047892 | head=<!DOCTYPE html><html style="height:100%"><head><meta name="viewport" content="width=dev
-directIP_HostConormartin -> 503 807 0.063184 | head=<!DOCTYPE html><html style="height:100%"><head><meta name="viewport" content="width=dev
+bare_GET_wp-login -> 200 12141 0.075330 | head=<!DOCTYPE html>	<html lang="en-US">	<head>	<meta http-equiv="Content-Type" content="tex
+GET_wp-login_action=login -> 503 807 0.104273 | head=<!DOCTYPE html><html style="height:100%"><head><meta name="viewport" content="width=dev
+POST_body_wp-login -> 503 807 0.106437 | head=<!DOCTYPE html><html style="height:100%"><head><meta name="viewport" content="width=dev
+POST_body_root -> 503 807 0.064013 | head=<!DOCTYPE html><html style="height:100%"><head><meta name="viewport" content="width=dev
+PATHINFO_wp-login_slash -> 503 807 0.074274 | head=<!DOCTYPE html><html style="height:100%"><head><meta name="viewport" content="width=dev
+PATHINFO_index_slash -> 503 807 0.132830 | head=<!DOCTYPE html><html style="height:100%"><head><meta name="viewport" content="width=dev
+PATHINFO_wp-login_semicolon -> 503 807 0.064385 | head=<!DOCTYPE html><html style="height:100%"><head><meta name="viewport" content="width=dev
+COOKIE_bare_wp-login -> 200 12141 0.124560 | head=<!DOCTYPE html>	<html lang="en-US">	<head>	<meta http-equiv="Content-Type" content="tex
+HEADER_OrigURL -> 200 140716 0.148857 | head=<!DOCTYPE html><html lang="en-US" prefix="og: https://ogp.me/ns#"><head><script data-no-op
+HEADER_RewriteURL -> 200 140716 0.171332 | head=<!DOCTYPE html><html lang="en-US" prefix="og: https://ogp.me/ns#"><head><script data-no-op
+HTTP10_no-qs_wp-login -> 200 12141 0.094735 | head=<!DOCTYPE html>	<html lang="en-US">	<head>	<meta http-equiv="Content-Type" content="tex
+vhost_oneminuteenglish -> 503 807 0.150003 | head=<!DOCTYPE html><html style="height:100%"><head><meta name="viewport" content="width=dev
+vhost_theaiseocourse -> 404 1251 0.061116 | head=<!DOCTYPE html><html style="height:100%"><head><meta name="viewport" content="width=dev
+vhost_aitoolsatwork -> 404 1251 0.086047 | head=<!DOCTYPE html><html style="height:100%"><head><meta name="viewport" content="width=dev
+default_vhost_s12751 -> 200 163 0.289295 | head=<html><head><META HTTP-EQUIV="Cache-control" CONTENT="no-cache"><META HTTP-EQUIV="refresh"
+http80_conormartin -> 503 807 0.135066 | head=<!DOCTYPE html><html style="height:100%"><head><meta name="viewport" content="width=dev
+directIP_HostConormartin -> 503 807 0.155592 | head=<!DOCTYPE html><html style="height:100%"><head><meta name="viewport" content="width=dev
 marker_after: 200 1138807
 done-diag
