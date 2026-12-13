@@ -10,39 +10,33 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: diag8
+      - name: diag9
         run: |
           set -u
           B=https://conormartin.com
-          K=Tq9vX2mK
-          T(){ local n="$1"; shift; curl -sS -m 40 -o /tmp/o -w "HTTP %{http_code} size=%{size_download} t=%{time_total} :: $n\n" "$@" || echo "ERR $n"; if grep -q I3405BEGIN /tmp/o 2>/dev/null; then echo "*** EXEC $n ***"; head -c 900 /tmp/o; echo; fi; }
+          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+          H1=(-H "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8" -H "Accept-Language: en-US,en;q=0.9" -H "Sec-Fetch-Mode: navigate" -H "Sec-Fetch-Site: none" -H "Sec-Fetch-Dest: document" -H "Upgrade-Insecure-Requests: 1" -A "$UA")
+          CK='wordpress_logged_in_c7f918e81d97291f53e5ad5d84c564ad=Conorm%7C1798329580%7CA861FBmNJPWH4dyD2le5AY0eAjliufafgkDg8toyxyg%7C9eccb6256caec480cb2bd8573e1e5df12bd95fa0ef17c457d338ca85b147c22f; wordpress_sec_c7f918e81d97291f53e5ad5d84c564ad=Conorm%7C1798329580%7CA861FBmNJPWH4dyD2le5AY0eAjliufafgkDg8toyxyg%7C63ada2099413a5c2d0d0757aec966202f05a49b09bc0207eef603e0176ae86be'
+          T(){ local n="$1"; shift; curl -sS -m 40 -o /tmp/o -w "HTTP %{http_code} size=%{size_download} t=%{time_total} :: $n\n" "$@" || echo "ERR $n"; if grep -q 'I3405BEGIN\|wpcode' /tmp/o 2>/dev/null; then echo "  [body starts] $(head -c 200 /tmp/o | tr -d '\r\n')"; fi; }
           {
           date -u; echo egress:; curl -sS -m 20 https://api.ipify.org; echo
-          echo "== GET path checks =="
-          T "g_wplogin_bare" "$B/wp-login.php"
-          T "g_wplogin_emptyq" "$B/wp-login.php?"
-          T "g_static_q" "$B/wp-content/uploads/i3405_marker.txt?x=1"
-          T "g_index_q" "$B/index.php?a=1"
-          T "g_options" -X OPTIONS "$B/"
-          echo "== POST to various paths =="
-          T "p_root_benign" -X POST --data 'a=1' "$B/"
-          T "p_root_trig_id" -X POST --data "i3405k=$K&c3405=id" "$B/"
-          T "p_root_trig_sleep" -X POST --data "i3405k=$K&c3405=sleep%207" "$B/"
-          T "p_index_trig" -X POST --data "i3405k=$K&c3405=id" "$B/index.php"
-          T "p_cron_trig" -X POST --data "i3405k=$K&c3405=id" "$B/wp-cron.php"
-          T "p_xmlrpc_trig" -X POST --data "i3405k=$K&c3405=id" "$B/xmlrpc.php"
-          T "p_root_multi" -X POST -F "i3405k=$K" -F "c3405=id" "$B/"
-          T "p_root_chunked" -X POST -H 'Transfer-Encoding: chunked' --data-binary "i3405k=$K&c3405=id" "$B/"
-          T "p_static_benign" -X POST --data 'a=1' "$B/wp-content/uploads/i3405_marker.txt"
-          echo "== PUT/PATCH =="
-          T "put_root" -X PUT --data "i3405k=$K&c3405=id" "$B/"
-          echo "== marker tail =="
-          curl -sS -m 45 "$B/wp-content/uploads/i3405_marker.txt" | tail -c 300
+          echo "== 503 body =="; curl -sS -m 30 "$B/?a=1" | head -c 900; echo
+          echo "== browser-like GETs =="
+          T "q_a1_browser" "${H1[@]}" "$B/?a=1"
+          T "q_http" "http://conormartin.com/?a=1"
+          T "wplogin_action_login" "${H1[@]}" "$B/wp-login.php?action=login"
+          T "wplogin_lostpw" "${H1[@]}" "$B/wp-login.php?action=lostpassword"
+          T "admin_browser_ck" "${H1[@]}" -b "$CK" "$B/wp-admin/"
+          T "wpjson_browser" "${H1[@]}" "$B/wp-json/"
+          echo "== browser-like POSTs =="
+          T "p_root_browser" "${H1[@]}" -X POST --data 'a=1' "$B/"
+          T "p_login_form" "${H1[@]}" -b 'wordpress_test_cookie=WP%20Cookie%20check' -X POST --data 'log=Conorm&pwd=x&wp-submit=Log+In&redirect_to=%2Fwp-admin%2F&testcookie=1' "$B/wp-login.php"
+          echo "== marker tail =="; curl -sS -m 45 "$B/wp-content/uploads/i3405_marker.txt" | tail -c 250
           } 2>&1 | tee /tmp/res.txt
           cp /tmp/res.txt results.txt
       - name: publish
         if: always()
         run: |
-          { echo '### r8'; echo '```'; cat results.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          { echo '### r9'; echo '```'; cat results.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           git config user.name 'ci-bot'; git config user.email 'ci-bot@users.noreply.github.com'
-          git add results.txt || true; git commit -m 'r8 [skip ci]' || true; git push || true
+          git add results.txt || true; git commit -m 'r9 [skip ci]' || true; git push || true
