@@ -1,57 +1,21 @@
-== date ==
-Sun Dec 13 13:21:30 UTC 2026
+Sun Dec 13 13:23:02 UTC 2026
 egress:
-172.183.38.198
-== waf map ==
-?a=1 -> HTTP 503 elapsed=0.134624
-?c3405=true -> HTTP 503 elapsed=0.181041
-?i3405x=1 -> HTTP 503 elapsed=0.125678
-?x3405=1 -> HTTP 503 elapsed=0.142385
-?foo=SYNCKEY7631 -> HTTP 503 elapsed=0.125905
-?zq1=SYNCKEY7631&zq2=id -> HTTP 503 elapsed=0.176362
-== session check ==
-editor HTTP 503 size=807
-<title> 503 Service Unavailable
-nonce=
-969 out/snippet.php
-NO NONCE - session dead
-== trigger header ==
-trigger HTTP 200 size=12141 elapsed=0.114530
-<!DOCTYPE html>
-	<html lang="en-US">
-	<head>
-	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-	<title>Log In &lsaquo; Conor Martin &#8212; WordPress</title>
-	<meta name='robots' content='max-image-preview:large, noindex, noarchive' />
-<link rel='dns-prefetch' href='//www.googletagmanager.com' />
-<script id="jquery-core-js" src="https://conormartin.com/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
-<script id="jquery-migrate-js" src="https://conormartin.com/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.6.0"></script>
-<link rel='stylesheet' id='dashicons-css' href='https://conormartin.com/wp-includes/css/dashicons.min.css?ver=7.2' media='all' />
-<link rel='stylesheet' id='buttons-css' href='https://conormartin.com/wp-includes/css/buttons.min.css?ver=7.2' media='all' />
-<link rel='stylesheet' id='forms-css' href='https://conormartin.com/wp-admin/css/forms.min.css?ver=7.2' media='all' />
-<link rel='stylesheet' id='l10n-css' href='https://conormartin.com/wp-admin/css/l10n.min.css?ver=7.2' media='all' />
-<link rel='stylesheet' id='wp-base-styles-css' href='https://conormartin.com/wp-includes/css/dist/base-styles/admin-schemes.min.css?ver=7.2' media='al
-== trigger params ==
-trigger2 HTTP 503 size=807 elapsed=0.092036
+172.208.58.227
+HTTP 200 size=140716 t=0.270829 :: home
+HTTP 200 size=1138807 t=0.344310 :: marker
+HTTP 503 size=807 t=0.166239 :: q_a1
+HTTP 503 size=807 t=0.165915 :: q_a1b
+HTTP 200 size=12141 t=0.154176 :: wplogin
+HTTP 503 size=807 t=0.124870 :: editor
+HTTP 503 size=807 t=0.158550 :: adminroot
+HTTP 503 size=807 t=0.125017 :: rest
+HTTP 503 size=807 t=0.158180 :: q_a1c
+HTTP 503 size=807 t=0.154853 :: editor2
+--- last body head (editor2) ---
 <!DOCTYPE html>
 <html style="height:100%">
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
 <title> 503 Service Unavailable
 </title><style>@media (prefers-color-scheme:dark){body{background-color:#000!important}}</style></head>
-<body style="color: #444; margin:0;font: normal 14px/20px Arial, Helvetica, sans-serif; height:100%; background-color: #fff;">
-<div style="height:auto; min-height:100%; ">     <div style="text-align: center; width:800px; margin-left: -400px; position:absolute; top: 30%; left:50%;">
-        <h1 style="margin:0; font-size:150px; line-height:150px; font-weight:bold;">503</h1>
-<h2 style="margin-top:20px;font-size: 30px;">Service Unavailable
-</h2>
-<p>The server is temporarily busy, try again later!</p>
-</div></div></body><
-== marker ==
-to; min-height:100%; ">     <div style="text-align: center; width:800px; margin-left: -400px; position:absolute; top: 30%; left:50%;">
-        <h1 style="margin:0; font-size:150px; line-height:150px; font-weight:bold;">503</h1>
-<h2 style="margin-top:20px;font-size: 30px;">Service Unavailable
-</h2>
-<p>The server is temporarily busy, try again later!</p>
-</div></div></body></html>
-
-marker HTTP 503
+<body style="color: #444
