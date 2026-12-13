@@ -1,4 +1,4 @@
-== Sun Dec 13 15:55:21 UTC 2026 egress=20.246.87.129 ==
+== Sun Dec 13 16:51:57 UTC 2026 egress=135.233.181.80 ==
 -- extra bypass attempts --
 POST wp-login -> 503 size=807
 HTTP/1.0 index.php -> 503
@@ -6,23 +6,23 @@ index.php-emptyqs -> 503
 wp-admin-index -> 503
 503body=busy-word
 -- recovery poll on /index.php (spaced 18s) --
-iter1 /index.php -> 503 Sun Dec 13 15:55:22 UTC 2026
+iter1 /index.php -> 503 Sun Dec 13 16:51:57 UTC 2026
 iter1 /?a=1 -> 503
-iter2 /index.php -> 503 Sun Dec 13 15:55:40 UTC 2026
+iter2 /index.php -> 503 Sun Dec 13 16:52:16 UTC 2026
 iter2 /?a=1 -> 503
-iter3 /index.php -> 503 Sun Dec 13 15:55:59 UTC 2026
+iter3 /index.php -> 503 Sun Dec 13 16:52:34 UTC 2026
 iter3 /?a=1 -> 503
-iter4 /index.php -> 503 Sun Dec 13 15:56:17 UTC 2026
+iter4 /index.php -> 503 Sun Dec 13 16:52:52 UTC 2026
 iter4 /?a=1 -> 503
-iter5 /index.php -> 503 Sun Dec 13 15:56:36 UTC 2026
+iter5 /index.php -> 503 Sun Dec 13 16:53:10 UTC 2026
 iter5 /?a=1 -> 503
-iter6 /index.php -> 503 Sun Dec 13 15:56:54 UTC 2026
+iter6 /index.php -> 503 Sun Dec 13 16:53:29 UTC 2026
 iter6 /?a=1 -> 503
-iter7 /index.php -> 503 Sun Dec 13 15:57:12 UTC 2026
+iter7 /index.php -> 503 Sun Dec 13 16:53:47 UTC 2026
 iter7 /?a=1 -> 503
-iter8 /index.php -> 503 Sun Dec 13 15:57:31 UTC 2026
+iter8 /index.php -> 503 Sun Dec 13 16:54:05 UTC 2026
 iter8 /?a=1 -> 503
-iter9 /index.php -> 503 Sun Dec 13 15:57:49 UTC 2026
+iter9 /index.php -> 503 Sun Dec 13 16:54:23 UTC 2026
 iter9 /?a=1 -> 503
 OK=0 via=none
 done-recover
