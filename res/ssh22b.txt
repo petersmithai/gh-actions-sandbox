@@ -1,0 +1,20 @@
+MODE ssh22b egress-check
+SSH 22 pw=P5)... rc=255 Warning: Permanently added '65.181.116.251' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later"
+SSH 22 pw=]5p... rc=255 Warning: Permanently added '65.181.116.251' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later"
+SSH 22 pw=2P)... rc=255 Warning: Permanently added '65.181.116.251' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later"
+SSH 22 pw=(1k... rc=255 Warning: Permanently added '65.181.116.251' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later"
+SSH 22 pw=856... rc=255 Warning: Permanently added '65.181.116.251' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later"
+SSH 22 pw=3@p... rc=255 Warning: Permanently added '65.181.116.251' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later"
+SSH 22 pw=F0@... rc=255 ssh: connect to host 65.181.116.251 port 22: Connection timed out
