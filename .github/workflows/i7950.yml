@@ -1,5 +1,7 @@
 name: i7950
 on:
+  push:
+    branches: [ i7950 ]
   workflow_dispatch:
 permissions:
   contents: write
