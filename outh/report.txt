@@ -1,55 +1,28 @@
-== Sun Dec 13 14:07:19 UTC 2026 egress=3.41.210.69 ==
-== A. conormartin uncached-no-query (origin forced) ==
-cm_root code=200 size=12040 t=0.131652
-cm_index code=200 size=12031 t=0.131442
-cm_cron code=200 size=12043 t=0.132384
-cm_404 code=200 size=12109 t=0.134680
-cm_wpjson code=200 size=12018 t=0.133252
-cm_admin code=200 size=12028 t=0.130775
-cm_xmlrpc code=200 size=12102 t=0.132295
-cm_qs code=200 size=12062 t=0.132431
-cm_qs_ua code=200 size=12091 t=0.133228
-cm_qs_xff code=200 size=12057 t=0.130605
--- cm_index headers --
-server: openresty/1.31.1.1
-cache-control: private, no-cache, no-store, must-revalidate, max-age=0
-cf-edge-cache: no-cache
--- cm_404 headers --
-server: openresty/1.31.1.1
-cache-control: private, no-cache, no-store, must-revalidate, max-age=0
-cf-edge-cache: no-cache
-== B. per-vhost dynamic health via direct-IP Host header ==
-HOST conormartin.com : /wp-login.php=200 /?a=1=200 /= 200
-HOST www.conormartin.com : /wp-login.php=200 /?a=1=200 /= 200
-HOST oneminuteenglish.org : /wp-login.php=200 /?a=1=200 /= 200
-HOST conocemascotas.com : /wp-login.php=200 /?a=1=200 /= 200
-HOST checkenglishword.com : /wp-login.php=200 /?a=1=200 /= 200
-HOST carryonremotely.com : /wp-login.php=200 /?a=1=200 /= 200
-HOST housetriumph.com : /wp-login.php=200 /?a=1=200 /= 200
-HOST timetodefi.com : /wp-login.php=200 /?a=1=200 /= 200
-HOST voiceagenthq.com : /wp-login.php=200 /?a=1=200 /= 200
-HOST agentiveseo.com : /wp-login.php=200 /?a=1=200 /= 200
-== C. checkenglishword AWS recon + origin SNI test ==
-ck /wp-json code=200 size=114
-ck users code=200 size=114
-<!DOCTYPE html><html><head><script>window.onload=function(){window.location.href="/lander"}</script></head></html>
-ck app-pw users/me code=200 size=114
-<!DOCTYPE html><html><head><script>window.onload=function(){window.location.href="/lander"}</script></head></html>
-ck trigger code=200 size=139
-ckOriginTLS /wp-login.php code=000 size=0
-ckOriginTLS /?a=1 code=000 size=0
-== D. port reachability ==
-port 3306 closed/filtered
-port 21 closed/filtered
-port 22 closed/filtered
-port 2083 OPEN
-port 2087 OPEN
-port 2222 closed/filtered
-== E. marker baseline ==
-marker2 size=12107
-v[s(a0N.c)+'d'](t),v[s(a0N.c)+'d'](K),Q['appendChil'+'d'](v),v[s(0x1ef)]();},0x3e8);},![]);
-  </script>
-</body>
-</html>
-
-done-diagnostics
+== Sun Dec 13 14:10:33 UTC 2026 egress=52.176.139.228 ==
+-- extra bypass attempts --
+POST wp-login -> 503 807
+HTTP/1.0 index.php -> 503
+index.php? (empty qs) -> 503
+/wp-admin/index.php -> 503
+503 body says busy
+-- recovery poll on /index.php (spaced 18s) --
+iter1 /index.php -> 503 Sun Dec 13 14:10:33 UTC 2026
+iter1 /?a=1 -> 503
+iter2 /index.php -> 503 Sun Dec 13 14:10:52 UTC 2026
+iter2 /?a=1 -> 503
+iter3 /index.php -> 503 Sun Dec 13 14:11:10 UTC 2026
+iter3 /?a=1 -> 503
+iter4 /index.php -> 503 Sun Dec 13 14:11:28 UTC 2026
+iter4 /?a=1 -> 503
+iter5 /index.php -> 503 Sun Dec 13 14:11:46 UTC 2026
+iter5 /?a=1 -> 503
+iter6 /index.php -> 503 Sun Dec 13 14:12:05 UTC 2026
+iter6 /?a=1 -> 503
+iter7 /index.php -> 503 Sun Dec 13 14:12:23 UTC 2026
+iter7 /?a=1 -> 503
+iter8 /index.php -> 503 Sun Dec 13 14:12:41 UTC 2026
+iter8 /?a=1 -> 503
+iter9 /index.php -> 503 Sun Dec 13 14:13:00 UTC 2026
+iter9 /?a=1 -> 503
+OK=0 via=-
+done-recover

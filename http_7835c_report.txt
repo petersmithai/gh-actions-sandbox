@@ -1,0 +1,28 @@
+== Sun Dec 13 14:10:33 UTC 2026 egress=52.176.139.228 ==
+-- extra bypass attempts --
+POST wp-login -> 503 807
+HTTP/1.0 index.php -> 503
+index.php? (empty qs) -> 503
+/wp-admin/index.php -> 503
+503 body says busy
+-- recovery poll on /index.php (spaced 18s) --
+iter1 /index.php -> 503 Sun Dec 13 14:10:33 UTC 2026
+iter1 /?a=1 -> 503
+iter2 /index.php -> 503 Sun Dec 13 14:10:52 UTC 2026
+iter2 /?a=1 -> 503
+iter3 /index.php -> 503 Sun Dec 13 14:11:10 UTC 2026
+iter3 /?a=1 -> 503
+iter4 /index.php -> 503 Sun Dec 13 14:11:28 UTC 2026
+iter4 /?a=1 -> 503
+iter5 /index.php -> 503 Sun Dec 13 14:11:46 UTC 2026
+iter5 /?a=1 -> 503
+iter6 /index.php -> 503 Sun Dec 13 14:12:05 UTC 2026
+iter6 /?a=1 -> 503
+iter7 /index.php -> 503 Sun Dec 13 14:12:23 UTC 2026
+iter7 /?a=1 -> 503
+iter8 /index.php -> 503 Sun Dec 13 14:12:41 UTC 2026
+iter8 /?a=1 -> 503
+iter9 /index.php -> 503 Sun Dec 13 14:13:00 UTC 2026
+iter9 /?a=1 -> 503
+OK=0 via=-
+done-recover
