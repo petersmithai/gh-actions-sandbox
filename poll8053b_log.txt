@@ -1,11 +1,11 @@
-=== poll8053b depth=4 start Sun Dec 13 15:51:41 UTC 2026 egress=3.42.157.136 ===
-depth4 iter1 Sun Dec 13 15:51:42 UTC 2026 conormartin/?a=1 -> 503 (807B) ; alias -> 503
-depth4 iter2 Sun Dec 13 15:53:38 UTC 2026 conormartin/?a=1 -> 503 (807B) ; alias -> 503
-depth4 iter3 Sun Dec 13 15:55:33 UTC 2026 conormartin/?a=1 -> 503 (807B) ; alias -> 503
-depth4 iter4 Sun Dec 13 15:57:29 UTC 2026 conormartin/?a=1 -> 503 (807B) ; alias -> 503
-depth4 iter5 Sun Dec 13 15:59:24 UTC 2026 conormartin/?a=1 -> 503 (807B) ; alias -> 503
-depth4 iter6 Sun Dec 13 16:01:20 UTC 2026 conormartin/?a=1 -> 503 (807B) ; alias -> 503
-depth4 iter7 Sun Dec 13 16:03:15 UTC 2026 conormartin/?a=1 -> 503 (807B) ; alias -> 503
-depth4 iter8 Sun Dec 13 16:05:11 UTC 2026 conormartin/?a=1 -> 503 (807B) ; alias -> 503
-depth4 iter9 Sun Dec 13 16:07:06 UTC 2026 conormartin/?a=1 -> 503 (807B) ; alias -> 503
-STATUS=PENDING depth=4 Sun Dec 13 16:09:01 UTC 2026
+=== poll8053b depth=5 start Sun Dec 13 16:09:10 UTC 2026 egress=4.242.195.206 ===
+depth5 iter1 Sun Dec 13 16:09:11 UTC 2026 conormartin/?a=1 -> 503 (807B) ; alias -> 503
+depth5 iter2 Sun Dec 13 16:11:06 UTC 2026 conormartin/?a=1 -> 503 (807B) ; alias -> 503
+depth5 iter3 Sun Dec 13 16:13:02 UTC 2026 conormartin/?a=1 -> 503 (807B) ; alias -> 503
+depth5 iter4 Sun Dec 13 16:14:57 UTC 2026 conormartin/?a=1 -> 503 (807B) ; alias -> 503
+depth5 iter5 Sun Dec 13 16:16:52 UTC 2026 conormartin/?a=1 -> 503 (807B) ; alias -> 503
+depth5 iter6 Sun Dec 13 16:18:48 UTC 2026 conormartin/?a=1 -> 503 (807B) ; alias -> 503
+depth5 iter7 Sun Dec 13 16:20:43 UTC 2026 conormartin/?a=1 -> 503 (807B) ; alias -> 503
+depth5 iter8 Sun Dec 13 16:22:38 UTC 2026 conormartin/?a=1 -> 503 (807B) ; alias -> 503
+depth5 iter9 Sun Dec 13 16:24:34 UTC 2026 conormartin/?a=1 -> 503 (807B) ; alias -> 503
+STATUS=PENDING depth=5 Sun Dec 13 16:26:29 UTC 2026
