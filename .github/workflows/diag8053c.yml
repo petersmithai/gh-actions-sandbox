@@ -1,0 +1,45 @@
+name: diag8053c
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: diag
+        shell: bash
+        run: |
+          set +e
+          R=diag8053c_report.txt
+          echo "== diagC $(date -u) egress=$(curl -sS -m 15 https://api.ipify.org) ==" > $R
+          echo "--- MX/A ---" >> $R
+          { echo -n "MX: "; dig +short MX conormartin.com 2>&1 | head -5; echo -n "A: "; dig +short A conormartin.com 2>&1 | head -5; echo -n "NS: "; dig +short NS conormartin.com 2>&1 | head -5; } >> $R
+          t(){ local name="$1"; shift; curl -k -sS -m 40 -D /tmp/h -o /tmp/b -w '' "$@" 2>/dev/null; local code=$(head -1 /tmp/h | tr -d '\r'); local sz=$(wc -c </tmp/b); local cl=$(grep -i '^x-litespeed-cache' /tmp/h | tr -d '\r'); echo "### $name | $code | size=$sz | $cl" >> $R; echo "   body: $(head -c 120 /tmp/b | tr -d '\r\n')" >> $R; }
+          t "defaultIP_root_nohost"           "https://65.181.116.251/"
+          t "userdir_IP_HostConormartin"      -H "Host: conormartin.com" "https://65.181.116.251/~oneminu1/"
+          t "userdir_IP_HostOneminute"        -H "Host: oneminuteenglish.org" "https://65.181.116.251/~oneminu1/"
+          t "userdir_via_domain"              "https://conormartin.com/~oneminu1/"
+          t "userdir_via_domain_qs"           "https://conormartin.com/~oneminu1/?a=1"
+          t "userdir_defaulthost_qs"          "https://s12751.usc1.stableserver.net/~oneminu1/?a=1"
+          t "defvhost_phpinfo"                "https://s12751.usc1.stableserver.net/phpinfo.php?a=1"
+          t "defvhost_info_php"               "https://s12751.usc1.stableserver.net/info.php?a=1"
+          t "defvhost_test_php"               "https://s12751.usc1.stableserver.net/test.php?a=1"
+          t "defvhost_qs_root"               "https://s12751.usc1.stableserver.net/?a=1"
+          t "defvhost_wp-login"              "https://s12751.usc1.stableserver.net/wp-login.php"
+          t "alt_userdir_oneminu_root"        -H "Host: oneminuteenglish.org" "https://65.181.116.251/~oneminu1/?a=1"
+          echo done-diagC >> $R
+      - name: publish
+        if: always()
+        shell: bash
+        run: |
+          set +e
+          { echo '### diag8053c'; echo '```'; cat diag8053c_report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          git config user.name ci-bot; git config user.email ci-bot@users.noreply.github.com
+          git add -A; git commit -m 'diag8053c [skip ci]'
+          for i in 1 2 3 4 5; do git pull --rebase -q; git push && break; sleep 4; done
+          echo push=$?
