@@ -1,0 +1,14 @@
+== creds Sun Dec 13 13:47:28 UTC 2026 egress=145.132.99.128 ==
+== FTP ==
+ftp oneminu1 p=F0@f code=530 err=Access denied: 530
+ftp oneminu1 p=P5)2 code=530 err=Access denied: 530
+ftp oneminu1 p=]5p5 code=530 err=Access denied: 530
+ftp oneminu1 p=Q5pb code=530 err=Access denied: 530
+ftp oneminu1 p=2P)4 code=530 err=Access denied: 530
+ftp oneminu1 p=d@30 code=530 err=Access denied: 530
+ftp oneminu1 p=(1k5 code=530 err=Access denied: 530
+ftp oneminu1 p=856! code=530 err=Access denied: 530
+ftp oneminu1 p=3@pL code=530 err=Access denied: 530
+ftp oneminu1 p=Rz9! code=530 err=Access denied: 530
+ftp oneminu1 p=vuHq code=530 err=Access denied: 530
+ftp oneminu1 p=vuHq code=000 err=Connection timed out after 8002 milliseconds
