@@ -1,0 +1,12 @@
+HTTP/2 200 
+server: openresty/1.31.1.1
+date: Sun, 13 Dec 2026 14:07:19 GMT
+content-length: 12040
+content-type: text/html
+x-content-type-options: nosniff
+referrer-policy: strict-origin-when-cross-origin
+x-frame-options: SAMEORIGIN
+content-security-policy: script-src 'nonce-uHQeQHB2OhQrXJK1eCcjIg=='; style-src 'nonce-uHQeQHB2OhQrXJK1eCcjIg=='; frame-ancestors 'self'
+cache-control: private, no-cache, no-store, must-revalidate, max-age=0
+cf-edge-cache: no-cache
+
