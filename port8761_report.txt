@@ -1,0 +1,21 @@
+== port8761 Sun Dec 13 17:16:26 UTC 2026 egress=3.42.157.56 ==
+OPEN 2077
+OPEN 2078
+OPEN 2079
+OPEN 2080
+OPEN 2082
+OPEN 2083
+OPEN 2086
+OPEN 2087
+OPEN 2095
+OPEN 2096
+closed 2222
+closed 3306
+2079 http -> 302 0 server=[Server: cPanel] body=[]
+2079 https -> 000 0 server=[] body=[]
+2079 raw-banner: HTTP/1.1 302 Moved Date: Sun, 13 Dec 2026 17:17:07 GMT Server: cPanel Persistent-Auth: false Host: 65.181.116.251:2079 Connection: close Location: https://s12751.usc1.stableserver.net:2080/ X-Redirect-Reason: requiressl  
+2079 tls-banner: 
+cpanel2083_dummy -> 401 38 body=[{"status":0,"message":"invalid_login"}]
+cpanel2083_alias_dummy -> 401 38 body=[{"status":0,"message":"invalid_login"}]
+whm2087_get -> 200 39767 body=[<!DOCTYPE html><html lang="en" dir="ltr"><head>    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />    <meta name="viewport" content="width=device-width, initial-scale=1.0, m]
+cpanel2083_get -> 200 40100 title=[<title>cPanel Login]
