@@ -1,4 +1,4 @@
-== diagC Sun Dec 13 14:55:42 UTC 2026 egress=52.161.82.121 ==
+== diagC Sun Dec 13 14:59:11 UTC 2026 egress=9.234.47.227 ==
 --- MX/A ---
 MX: 0 mail.conormartin.com.
 A: 65.181.116.251
@@ -16,17 +16,17 @@ ns4.a2hosting.com.
    body: <!DOCTYPE html><html style="height:100%"><head><meta name="viewport" content="width=device-width, initial-scale=1, sh
 ### userdir_via_domain_qs | HTTP/2 503  | size=807 | 
    body: <!DOCTYPE html><html style="height:100%"><head><meta name="viewport" content="width=device-width, initial-scale=1, sh
-### userdir_defaulthost_qs | HTTP/2 404  | size=10432 | 
+### userdir_defaulthost_qs | HTTP/2 404  | size=10431 | 
    body: <!DOCTYPE html><html>    <head>    <meta http-equiv="Content-type" content="text/html; charset=utf-8">    <meta h
-### defvhost_phpinfo | HTTP/2 404  | size=10432 | 
+### defvhost_phpinfo | HTTP/2 404  | size=10431 | 
    body: <!DOCTYPE html><html>    <head>    <meta http-equiv="Content-type" content="text/html; charset=utf-8">    <meta h
-### defvhost_info_php | HTTP/2 404  | size=10432 | 
+### defvhost_info_php | HTTP/2 404  | size=10431 | 
    body: <!DOCTYPE html><html>    <head>    <meta http-equiv="Content-type" content="text/html; charset=utf-8">    <meta h
-### defvhost_test_php | HTTP/2 404  | size=10432 | 
+### defvhost_test_php | HTTP/2 404  | size=10431 | 
    body: <!DOCTYPE html><html>    <head>    <meta http-equiv="Content-type" content="text/html; charset=utf-8">    <meta h
 ### defvhost_qs_root | HTTP/2 200  | size=163 | 
    body: <html><head><META HTTP-EQUIV="Cache-control" CONTENT="no-cache"><META HTTP-EQUIV="refresh" CONTENT="0;URL=/cgi-sys/defau
-### defvhost_wp-login | HTTP/2 404  | size=10432 | 
+### defvhost_wp-login | HTTP/2 404  | size=10431 | 
    body: <!DOCTYPE html><html>    <head>    <meta http-equiv="Content-type" content="text/html; charset=utf-8">    <meta h
 ### alt_userdir_oneminu_root | HTTP/2 503  | size=807 | 
    body: <!DOCTYPE html><html style="height:100%"><head><meta name="viewport" content="width=device-width, initial-scale=1, sh
