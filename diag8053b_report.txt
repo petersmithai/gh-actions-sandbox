@@ -1,48 +1,48 @@
-== diagB Mon Dec 14 04:12:08 UTC 2026 egress=3.41.210.136 ==
-### wp-cron.php (dynamic,noqs) | HTTP/2 200  | size=12094
-   headers: HTTP/2 200  |server: openresty/1.31.1.1 |content-type: text/html |cache-control: private, no-cache, no-store, must-revalidate, max-age=0 |cf-edge-cache: no-cache 
-   body_head: <!DOCTYPE html><html lang="en"><head>  <meta charset="utf8">  <met
-### wp-admin/ (noqs) | HTTP/2 200  | size=12094
-   headers: HTTP/2 200  |server: openresty/1.31.1.1 |content-type: text/html |cache-control: private, no-cache, no-store, must-revalidate, max-age=0 |cf-edge-cache: no-cache 
-   body_head: <!DOCTYPE html><html lang="en"><head>  <meta charset="utf8">  <met
-### wp-login.php (bare) | HTTP/2 200  | size=12095
-   headers: HTTP/2 200  |server: openresty/1.31.1.1 |content-type: text/html |cache-control: private, no-cache, no-store, must-revalidate, max-age=0 |cf-edge-cache: no-cache 
-   body_head: <!DOCTYPE html><html lang="en"><head>  <meta charset="utf8">  <met
-### index.php (bare) | HTTP/2 200  | size=12092
-   headers: HTTP/2 200  |server: openresty/1.31.1.1 |content-type: text/html |cache-control: private, no-cache, no-store, must-revalidate, max-age=0 |cf-edge-cache: no-cache 
-   body_head: <!DOCTYPE html><html lang="en"><head>  <meta charset="utf8">  <met
-### root (bare) | HTTP/2 200  | size=12080
-   headers: HTTP/2 200  |server: openresty/1.31.1.1 |content-type: text/html |cache-control: private, no-cache, no-store, must-revalidate, max-age=0 |cf-edge-cache: no-cache 
-   body_head: <!DOCTYPE html><html lang="en"><head>  <meta charset="utf8">  <met
-### wp-login.php? (empty qs) | HTTP/2 200  | size=12095
-   headers: HTTP/2 200  |server: openresty/1.31.1.1 |content-type: text/html |cache-control: private, no-cache, no-store, must-revalidate, max-age=0 |cf-edge-cache: no-cache 
-   body_head: <!DOCTYPE html><html lang="en"><head>  <meta charset="utf8">  <met
-### wp-login.php?x=1 | HTTP/2 200  | size=12118
-   headers: HTTP/2 200  |server: openresty/1.31.1.1 |content-type: text/html |cache-control: private, no-cache, no-store, must-revalidate, max-age=0 |cf-edge-cache: no-cache 
-   body_head: <!DOCTYPE html><html lang="en"><head>  <meta charset="utf8">  <met
-### wp-login.php c3405=true | HTTP/2 200  | size=12153
-   headers: HTTP/2 200  |server: openresty/1.31.1.1 |content-type: text/html |cache-control: private, no-cache, no-store, must-revalidate, max-age=0 |cf-edge-cache: no-cache 
-   body_head: <!DOCTYPE html><html lang="en"><head>  <meta charset="utf8">  <met
-### wp-json (noqs path) | HTTP/2 200  | size=12108
-   headers: HTTP/2 200  |server: openresty/1.31.1.1 |content-type: text/html |cache-control: private, no-cache, no-store, must-revalidate, max-age=0 |cf-edge-cache: no-cache 
-   body_head: <!DOCTYPE html><html lang="en"><head>  <meta charset="utf8">  <met
-### xmlrpc.php (noqs) | HTTP/2 200  | size=12108
-   headers: HTTP/2 200  |server: openresty/1.31.1.1 |content-type: text/html |cache-control: private, no-cache, no-store, must-revalidate, max-age=0 |cf-edge-cache: no-cache 
-   body_head: <!DOCTYPE html><html lang="en"><head>  <meta charset="utf8">  <met
-### GET-with-body wp-login | HTTP/2 200  | size=12110
-   headers: HTTP/2 200  |server: openresty/1.31.1.1 |content-type: text/html |cache-control: private, no-cache, no-store, must-revalidate, max-age=0 |cf-edge-cache: no-cache 
-   body_head: <!DOCTYPE html><html lang="en"><head>  <meta charset="utf8">  <met
-### wp-login.php%3F enc | HTTP/2 200  | size=12157
-   headers: HTTP/2 200  |server: openresty/1.31.1.1 |content-type: text/html |cache-control: private, no-cache, no-store, must-revalidate, max-age=0 |cf-edge-cache: no-cache 
-   body_head: <!DOCTYPE html><html lang="en"><head>  <meta charset="utf8">  <met
-### index.php%3F enc | HTTP/2 200  | size=12154
-   headers: HTTP/2 200  |server: openresty/1.31.1.1 |content-type: text/html |cache-control: private, no-cache, no-store, must-revalidate, max-age=0 |cf-edge-cache: no-cache 
-   body_head: <!DOCTYPE html><html lang="en"><head>  <meta charset="utf8">  <met
-### http2 wp-login c3405 | HTTP/2 200  | size=12204
-   headers: HTTP/2 200  |server: openresty/1.31.1.1 |content-type: text/html |cache-control: private, no-cache, no-store, must-revalidate, max-age=0 |cf-edge-cache: no-cache 
-   body_head: <!DOCTYPE html><html lang="en"><head>  <meta charset="utf8">  <met
-### http2 bare wp-login | HTTP/2 200  | size=12161
-   headers: HTTP/2 200  |server: openresty/1.31.1.1 |content-type: text/html |cache-control: private, no-cache, no-store, must-revalidate, max-age=0 |cf-edge-cache: no-cache 
-   body_head: <!DOCTYPE html><html lang="en"><head>  <meta charset="utf8">  <met
-marker_size_after=12188
+== diagB Mon Dec 14 04:56:24 UTC 2026 egress=20.171.16.144 ==
+### wp-cron.php (dynamic,noqs) | HTTP/2 503  | size=807
+   headers: HTTP/2 503  |cache-control: private, no-cache, no-store, must-revalidate, max-age=0 |content-type: text/html |server: LiteSpeed 
+   body_head: <!DOCTYPE html><html style="height:100%"><head><meta name="viewport
+### wp-admin/ (noqs) | HTTP/2 503  | size=807
+   headers: HTTP/2 503  |cache-control: private, no-cache, no-store, must-revalidate, max-age=0 |content-type: text/html |server: LiteSpeed 
+   body_head: <!DOCTYPE html><html style="height:100%"><head><meta name="viewport
+### wp-login.php (bare) | HTTP/2 200  | size=12141
+   headers: HTTP/2 200  |cache-control: no-cache, must-revalidate, max-age=0, no-store, private |content-type: text/html; charset=UTF-8 |x-litespeed-cache: hit |server: LiteSpeed 
+   body_head: <!DOCTYPE html>	<html lang="en-US">	<head>	<meta http-equiv="Conten
+### index.php (bare) | HTTP/2 503  | size=807
+   headers: HTTP/2 503  |cache-control: private, no-cache, no-store, must-revalidate, max-age=0 |content-type: text/html |server: LiteSpeed 
+   body_head: <!DOCTYPE html><html style="height:100%"><head><meta name="viewport
+### root (bare) | HTTP/2 200  | size=140716
+   headers: HTTP/2 200  |content-type: text/html; charset=UTF-8 |x-litespeed-cache: hit |server: LiteSpeed 
+   body_head: <!DOCTYPE html><html lang="en-US" prefix="og: https://ogp.me/ns#"><hea
+### wp-login.php? (empty qs) | HTTP/2 200  | size=12141
+   headers: HTTP/2 200  |cache-control: no-cache, must-revalidate, max-age=0, no-store, private |content-type: text/html; charset=UTF-8 |x-litespeed-cache: hit |server: LiteSpeed 
+   body_head: <!DOCTYPE html>	<html lang="en-US">	<head>	<meta http-equiv="Conten
+### wp-login.php?x=1 | HTTP/2 503  | size=807
+   headers: HTTP/2 503  |cache-control: private, no-cache, no-store, must-revalidate, max-age=0 |content-type: text/html |server: LiteSpeed 
+   body_head: <!DOCTYPE html><html style="height:100%"><head><meta name="viewport
+### wp-login.php c3405=true | HTTP/2 503  | size=807
+   headers: HTTP/2 503  |cache-control: private, no-cache, no-store, must-revalidate, max-age=0 |content-type: text/html |server: LiteSpeed 
+   body_head: <!DOCTYPE html><html style="height:100%"><head><meta name="viewport
+### wp-json (noqs path) | HTTP/2 503  | size=807
+   headers: HTTP/2 503  |cache-control: private, no-cache, no-store, must-revalidate, max-age=0 |content-type: text/html |server: LiteSpeed 
+   body_head: <!DOCTYPE html><html style="height:100%"><head><meta name="viewport
+### xmlrpc.php (noqs) | HTTP/2 403  | size=1242
+   headers: HTTP/2 403  |cache-control: private, no-cache, no-store, must-revalidate, max-age=0 |content-type: text/html |server: LiteSpeed 
+   body_head: <!DOCTYPE html><html style="height:100%"><head><meta name="viewport
+### GET-with-body wp-login | HTTP/2 200  | size=12141
+   headers: HTTP/2 200  |cache-control: no-cache, must-revalidate, max-age=0, no-store, private |content-type: text/html; charset=UTF-8 |x-litespeed-cache: hit |server: LiteSpeed 
+   body_head: <!DOCTYPE html>	<html lang="en-US">	<head>	<meta http-equiv="Conten
+### wp-login.php%3F enc | HTTP/2 503  | size=807
+   headers: HTTP/2 503  |cache-control: private, no-cache, no-store, must-revalidate, max-age=0 |content-type: text/html |server: LiteSpeed 
+   body_head: <!DOCTYPE html><html style="height:100%"><head><meta name="viewport
+### index.php%3F enc | HTTP/2 503  | size=807
+   headers: HTTP/2 503  |cache-control: private, no-cache, no-store, must-revalidate, max-age=0 |content-type: text/html |server: LiteSpeed 
+   body_head: <!DOCTYPE html><html style="height:100%"><head><meta name="viewport
+### http2 wp-login c3405 | HTTP/2 503  | size=807
+   headers: HTTP/2 503  |cache-control: private, no-cache, no-store, must-revalidate, max-age=0 |content-type: text/html |server: LiteSpeed 
+   body_head: <!DOCTYPE html><html style="height:100%"><head><meta name="viewport
+### http2 bare wp-login | HTTP/2 200  | size=12141
+   headers: HTTP/2 200  |cache-control: no-cache, must-revalidate, max-age=0, no-store, private |content-type: text/html; charset=UTF-8 |x-litespeed-cache: hit |server: LiteSpeed 
+   body_head: <!DOCTYPE html>	<html lang="en-US">	<head>	<meta http-equiv="Conten
+marker_size_after=1138807
 done-diagB
