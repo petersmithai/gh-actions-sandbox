@@ -1,0 +1,3 @@
+=== huntfix start Tue Dec 15 14:10:55 UTC 2026 chrome=google-chrome vers=Google Chrome 158.0.8127.88  egress=3.41.210.135 ===
+iter1 Tue Dec 15 14:10:59 UTC 2026 /?cb -> 200 11985B [] waf=1 | /index.php?cb -> 200 11994B [] waf=1
+WAF challenge on curl egress; resolving with headless Chrome (fact 8757)
