@@ -1503,3 +1503,9 @@ iter65 Tue Dec 15 08:09:47 UTC 2026 q=140831B chal=0 <title>Homepage - Conor Mar
 *** JS RECOVERY CANDIDATE iter65 clear=1 changed=0 (marker 1156991B vs 1156991B) ***
 oracle true=0.44s sleep7=0.44s (clear=1)
 candidate rejected: no PHP execution delta=0.00 (cache/WAF page)
+proxy api.allorigins.win -> 200 12041B CHAL <title>One moment, please...
+proxy api.codetabs.com -> 521 16B  
+iter66 Tue Dec 15 08:12:40 UTC 2026 q=140831B chal=0 <title>Homepage - Conor Martin idx=803B chal=0 marker=1156991B chalM=0 last=marker 2026-12-13T08:44:12+00:00
+*** JS RECOVERY CANDIDATE iter66 clear=1 changed=0 (marker 1156991B vs 1156991B) ***
+oracle true=0.52s sleep7=0.44s (clear=1)
+candidate rejected: no PHP execution delta=-0.08 (cache/WAF page)
