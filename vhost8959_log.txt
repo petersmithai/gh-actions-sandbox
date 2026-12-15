@@ -3642,6 +3642,7 @@ wl theaiseocourse.com size=1247B [<title> 404 Not Found] busy=0 logform=0
 oracle theaiseocourse.com true=0.45s sleep9=0.45s delta=0.00
 wplogin theaiseocourse.com code=404 logged_in_cookie=0
 candidate theaiseocourse.com NOT a genuine recovery (no real wp-login form)
+<<<<<<< HEAD
 --- cycle2 Tue Dec 15 12:02:45 UTC 2026 ---
 vhost=conormartin.com i=2 Tue Dec 15 12:02:45 UTC 2026 chrome=803B [<title> 503 Service Unavailable] curl=503/807B flags=[BUSY,503,cBUSY,c503,]
 vhost=oneminuteenglish.org i=2 Tue Dec 15 12:02:52 UTC 2026 chrome=803B [<title> 503 Service Unavailable] curl=503/807B flags=[BUSY,503,cBUSY,c503,]
@@ -4309,3 +4310,24 @@ oracle theaiseocourse.com true=0.41s sleep9=0.40s delta=-0.01
 wplogin theaiseocourse.com code=404 logged_in_cookie=0
 candidate theaiseocourse.com NOT a genuine recovery (no real wp-login form)
 === vhost8959 loop end Tue Dec 15 15:14:23 UTC 2026 ===
+=======
+=== vhost8959 start Tue Dec 15 15:14:34 UTC 2026 chrome=google-chrome egress=40.124.79.101 origin=65.181.116.251 ===
+--- cycle1 Tue Dec 15 15:14:35 UTC 2026 ---
+vhost=conormartin.com i=1 Tue Dec 15 15:14:36 UTC 2026 chrome=803B [<title> 503 Service Unavailable] curl=503/807B flags=[BUSY,503,cBUSY,c503,]
+vhost=oneminuteenglish.org i=1 Tue Dec 15 15:14:42 UTC 2026 chrome=803B [<title> 503 Service Unavailable] curl=503/807B flags=[BUSY,503,cBUSY,c503,]
+vhost=carryonremotely.com i=1 Tue Dec 15 15:14:49 UTC 2026 chrome=803B [<title> 503 Service Unavailable] curl=503/807B flags=[BUSY,503,cBUSY,c503,]
+vhost=conocemascotas.com i=1 Tue Dec 15 15:14:55 UTC 2026 chrome=803B [<title> 503 Service Unavailable] curl=503/807B flags=[BUSY,503,cBUSY,c503,]
+vhost=voiceagenthq.com i=1 Tue Dec 15 15:15:02 UTC 2026 chrome=803B [<title> 503 Service Unavailable] curl=503/807B flags=[BUSY,503,cBUSY,c503,]
+vhost=checkenglishword.com i=1 Tue Dec 15 15:15:09 UTC 2026 chrome=803B [<title> 503 Service Unavailable] curl=503/807B flags=[BUSY,503,cBUSY,c503,]
+vhost=timetodefi.com i=1 Tue Dec 15 15:15:16 UTC 2026 chrome=803B [<title> 503 Service Unavailable] curl=503/807B flags=[BUSY,503,cBUSY,c503,]
+vhost=housetriumph.com i=1 Tue Dec 15 15:15:22 UTC 2026 chrome=803B [<title> 503 Service Unavailable] curl=503/807B flags=[BUSY,503,cBUSY,c503,]
+vhost=theaiseocourse.com i=1 Tue Dec 15 15:15:31 UTC 2026 chrome=54979B [<title>Stan] curl=302/771B flags=[]
+*** CANDIDATE theaiseocourse.com chrome=54979B curl=302/771B <title>Stan ***
+vhost=aitoolsatwork.com i=1 Tue Dec 15 15:15:37 UTC 2026 chrome=1247B [<title> 404 Not Found] curl=404/1251B flags=[]
+marker 1139312B last=2026-12-15T07:36:49
+*** VERIFY CANDIDATE theaiseocourse.com Tue Dec 15 15:15:43 UTC 2026 ***
+wl theaiseocourse.com size=1247B [<title> 404 Not Found] busy=0 logform=0
+oracle theaiseocourse.com true=0.40s sleep9=1.52s delta=1.12
+wplogin theaiseocourse.com code=404 logged_in_cookie=0
+candidate theaiseocourse.com NOT a genuine recovery (no real wp-login form)
+>>>>>>> 0f17495 (vhost8959 state 15:15 [skip ci])
