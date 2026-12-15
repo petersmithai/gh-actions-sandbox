@@ -3354,3 +3354,26 @@ wl theaiseocourse.com size=1247B [<title> 404 Not Found] busy=0 logform=0
 oracle theaiseocourse.com true=0.63s sleep9=0.80s delta=0.17
 wplogin theaiseocourse.com code=404 logged_in_cookie=0
 candidate theaiseocourse.com NOT a genuine recovery (no real wp-login form)
+--- cycle26 Tue Dec 15 07:32:30 UTC 2026 ---
+vhost=conormartin.com i=26 Tue Dec 15 07:32:31 UTC 2026 chrome=803B [<title> 503 Service Unavailable] curl=503/807B flags=[BUSY,503,cBUSY,c503,]
+vhost=oneminuteenglish.org i=26 Tue Dec 15 07:32:37 UTC 2026 chrome=803B [<title> 503 Service Unavailable] curl=503/807B flags=[BUSY,503,cBUSY,c503,]
+vhost=carryonremotely.com i=26 Tue Dec 15 07:33:15 UTC 2026 chrome=165456B [<title>Carry On Remotely – A website to help you travel and work in other countries!] curl=000/807B flags=[cBUSY,c503,]
+*** CANDIDATE carryonremotely.com chrome=165456B curl=000/807B <title>Carry On Remotely – A website to help you travel and work in other countries! ***
+vhost=conocemascotas.com i=26 Tue Dec 15 07:33:49 UTC 2026 chrome=111868B [<title>Conoce Mascotas – Todo Sobre tu Mascotas] curl=503/807B flags=[cBUSY,c503,]
+*** CANDIDATE conocemascotas.com chrome=111868B curl=503/807B <title>Conoce Mascotas – Todo Sobre tu Mascotas ***
+vhost=voiceagenthq.com i=26 Tue Dec 15 07:33:56 UTC 2026 chrome=803B [<title> 503 Service Unavailable] curl=503/807B flags=[BUSY,503,cBUSY,c503,]
+vhost=checkenglishword.com i=26 Tue Dec 15 07:34:41 UTC 2026 chrome=110660B [<title>HomePage - Check English Words] curl=503/807B flags=[cBUSY,c503,]
+*** CANDIDATE checkenglishword.com chrome=110660B curl=503/807B <title>HomePage - Check English Words ***
+vhost=timetodefi.com i=26 Tue Dec 15 07:35:26 UTC 2026 chrome=100270B [<title>Time to DEFI – Learn how to Defi] curl=200/100156B flags=[]
+*** CANDIDATE timetodefi.com chrome=100270B curl=200/100156B <title>Time to DEFI – Learn how to Defi ***
+vhost=housetriumph.com i=26 Tue Dec 15 07:35:47 UTC 2026 chrome=128800B [<title>Housetriumph – Improving your home every day!] curl=503/807B flags=[cBUSY,c503,]
+*** CANDIDATE housetriumph.com chrome=128800B curl=503/807B <title>Housetriumph – Improving your home every day! ***
+vhost=theaiseocourse.com i=26 Tue Dec 15 07:35:55 UTC 2026 chrome=54975B [<title>Stan] curl=302/771B flags=[]
+*** CANDIDATE theaiseocourse.com chrome=54975B curl=302/771B <title>Stan ***
+vhost=aitoolsatwork.com i=26 Tue Dec 15 07:36:02 UTC 2026 chrome=1247B [<title> 404 Not Found] curl=404/1251B flags=[]
+marker 1139198B last=2026-12-15T07:32:42
+*** VERIFY CANDIDATE carryonremotely.com Tue Dec 15 07:36:09 UTC 2026 ***
+wl carryonremotely.com size=111371B [<title>Page not found – Carry On Remotely] busy=0 logform=0
+oracle carryonremotely.com true=0.62s sleep9=1.55s delta=0.93
+wplogin carryonremotely.com code=302 logged_in_cookie=0
+candidate carryonremotely.com NOT a genuine recovery (no real wp-login form)
