@@ -3377,3 +3377,8 @@ wl carryonremotely.com size=111371B [<title>Page not found – Carry On Remotely
 oracle carryonremotely.com true=0.62s sleep9=1.55s delta=0.93
 wplogin carryonremotely.com code=302 logged_in_cookie=0
 candidate carryonremotely.com NOT a genuine recovery (no real wp-login form)
+*** VERIFY CANDIDATE checkenglishword.com Tue Dec 15 07:36:16 UTC 2026 ***
+wl checkenglishword.com size=8381B [<title>Log In ‹ Check English Words — WordPress] busy=0 logform=1
+oracle checkenglishword.com true=0.76s sleep9=0.66s delta=-0.10
+wplogin checkenglishword.com code=200 logged_in_cookie=0
+*** RECOVERY RECORDED checkenglishword.com (real WP login form) ***
