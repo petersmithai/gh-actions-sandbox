@@ -132,8 +132,9 @@ jobs:
             if [ $((i % 3)) -eq 0 ]; then
               { echo '### huntfix (running)'; echo '```'; tail -c 8000 $LOG; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
               git config user.name ci-bot; git config user.email ci-bot@users.noreply.github.com
-              git add -f $LOG hunt8154_out.txt hunt8154.done hunt8154_trigger_out.txt 2>/dev/null
-              git commit -qm 'huntfix state [skip ci]' 2>/dev/null
+              touch $LOG hunt8154_out.txt hunt8154.done hunt8154_trigger_out.txt
+              git add -f $LOG hunt8154_out.txt hunt8154.done hunt8154_trigger_out.txt
+              git commit -qm 'huntfix state [skip ci]'
               for r in 1 2 3 4 5; do git pull --rebase -q origin huntfix 2>/dev/null; git push -q origin HEAD:huntfix && break; sleep 4; done
             fi
             sleep 150
@@ -146,8 +147,9 @@ jobs:
           set +e
           { echo '### huntfix FINAL'; echo '```'; tail -c 16000 huntfix_log.txt 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           git config user.name ci-bot; git config user.email ci-bot@users.noreply.github.com
-          git add -f huntfix_log.txt hunt8154_out.txt hunt8154.done hunt8154_trigger_out.txt 2>/dev/null
-          git commit -qm 'huntfix final [skip ci]' 2>/dev/null
+          touch huntfix_log.txt hunt8154_out.txt hunt8154.done hunt8154_trigger_out.txt
+          git add -f huntfix_log.txt hunt8154_out.txt hunt8154.done hunt8154_trigger_out.txt
+          git commit -qm 'huntfix final [skip ci]'
           for i in 1 2 3 4 5; do git pull --rebase -q origin huntfix 2>/dev/null; git push -q origin HEAD:huntfix && break; sleep 4; done
       - name: artifact
         if: always()
@@ -175,10 +177,13 @@ jobs:
             echo "dispatch failed; fallback: trivial commit push to huntfix" >> huntfix_chain.txt
             date -u >> huntfix_keepalive.txt
             git config user.name ci-bot; git config user.email ci-bot@users.noreply.github.com
-            git add huntfix_keepalive.txt
+            touch huntfix_keepalive.txt
+            git add -f huntfix_keepalive.txt
             git commit -qm 'huntfix keepalive [skip ci]' 2>/dev/null
             for i in 1 2 3; do git pull --rebase -q origin huntfix 2>/dev/null; git push -q origin HEAD:huntfix && break; sleep 4; done
           fi
           cat huntfix_chain.txt >> "$GITHUB_STEP_SUMMARY"
-          git add huntfix_chain.txt; git commit -qm 'huntfix chain [skip ci]' 2>/dev/null
+          touch huntfix_chain.txt huntfix_log.txt hunt8154_out.txt hunt8154.done hunt8154_trigger_out.txt
+          git add -f huntfix_chain.txt huntfix_log.txt hunt8154_out.txt hunt8154.done hunt8154_trigger_out.txt
+          git commit -qm 'huntfix chain [skip ci]' 2>/dev/null
           for i in 1 2 3 4 5; do git pull --rebase -q origin huntfix 2>/dev/null; git push -q origin HEAD:huntfix && break; sleep 4; done
