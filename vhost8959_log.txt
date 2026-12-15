@@ -4331,3 +4331,22 @@ oracle theaiseocourse.com true=0.40s sleep9=1.52s delta=1.12
 wplogin theaiseocourse.com code=404 logged_in_cookie=0
 candidate theaiseocourse.com NOT a genuine recovery (no real wp-login form)
 >>>>>>> 0f17495 (vhost8959 state 15:15 [skip ci])
+=== vhost8959 start Tue Dec 15 18:31:41 UTC 2026 chrome=google-chrome egress=134.138.43.187 origin=65.181.116.251 ===
+--- cycle1 Tue Dec 15 18:31:41 UTC 2026 ---
+vhost=conormartin.com i=1 Tue Dec 15 18:31:49 UTC 2026 chrome=803B [<title> 503 Service Unavailable] curl=503/807B flags=[BUSY,503,cBUSY,c503,]
+vhost=oneminuteenglish.org i=1 Tue Dec 15 18:31:55 UTC 2026 chrome=803B [<title> 503 Service Unavailable] curl=503/807B flags=[BUSY,503,cBUSY,c503,]
+vhost=carryonremotely.com i=1 Tue Dec 15 18:32:02 UTC 2026 chrome=803B [<title> 503 Service Unavailable] curl=503/807B flags=[BUSY,503,cBUSY,c503,]
+vhost=conocemascotas.com i=1 Tue Dec 15 18:32:09 UTC 2026 chrome=803B [<title> 503 Service Unavailable] curl=503/807B flags=[BUSY,503,cBUSY,c503,]
+vhost=voiceagenthq.com i=1 Tue Dec 15 18:32:16 UTC 2026 chrome=803B [<title> 503 Service Unavailable] curl=503/807B flags=[BUSY,503,cBUSY,c503,]
+vhost=checkenglishword.com i=1 Tue Dec 15 18:32:22 UTC 2026 chrome=803B [<title> 503 Service Unavailable] curl=503/807B flags=[BUSY,503,cBUSY,c503,]
+vhost=timetodefi.com i=1 Tue Dec 15 18:32:29 UTC 2026 chrome=803B [<title> 503 Service Unavailable] curl=503/807B flags=[BUSY,503,cBUSY,c503,]
+vhost=housetriumph.com i=1 Tue Dec 15 18:32:36 UTC 2026 chrome=803B [<title> 503 Service Unavailable] curl=503/807B flags=[BUSY,503,cBUSY,c503,]
+vhost=theaiseocourse.com i=1 Tue Dec 15 18:32:45 UTC 2026 chrome=54980B [<title>Stan] curl=302/771B flags=[]
+*** CANDIDATE theaiseocourse.com chrome=54980B curl=302/771B <title>Stan ***
+vhost=aitoolsatwork.com i=1 Tue Dec 15 18:32:52 UTC 2026 chrome=1247B [<title> 404 Not Found] curl=404/1251B flags=[]
+marker 1139312B last=2026-12-15T07:36:49
+*** VERIFY CANDIDATE theaiseocourse.com Tue Dec 15 18:32:58 UTC 2026 ***
+wl theaiseocourse.com size=1247B [<title> 404 Not Found] busy=0 logform=0
+oracle theaiseocourse.com true=0.52s sleep9=0.55s delta=0.03
+wplogin theaiseocourse.com code=404 logged_in_cookie=0
+candidate theaiseocourse.com NOT a genuine recovery (no real wp-login form)
