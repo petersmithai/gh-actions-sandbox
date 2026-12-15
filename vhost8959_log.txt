@@ -3392,3 +3392,8 @@ wl housetriumph.com size=803B [<title> 503 Service Unavailable] busy=2 logform=0
 oracle housetriumph.com true=2.02s sleep9=1.02s delta=-1.00
 wplogin housetriumph.com code=200 logged_in_cookie=0
 candidate housetriumph.com NOT a genuine recovery (no real wp-login form)
+*** VERIFY CANDIDATE theaiseocourse.com Tue Dec 15 07:36:36 UTC 2026 ***
+wl theaiseocourse.com size=1247B [<title> 404 Not Found] busy=0 logform=0
+oracle theaiseocourse.com true=0.61s sleep9=0.59s delta=-0.02
+wplogin theaiseocourse.com code=404 logged_in_cookie=0
+candidate theaiseocourse.com NOT a genuine recovery (no real wp-login form)
