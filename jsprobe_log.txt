@@ -1569,3 +1569,4 @@ iter78 Tue Dec 15 08:45:35 UTC 2026 q=140831B chal=0 <title>Homepage - Conor Mar
 *** JS RECOVERY CANDIDATE iter78 clear=1 changed=0 (marker 1156991B vs 1156991B) ***
 oracle true=0.45s sleep7=0.44s (clear=1)
 candidate rejected: no PHP execution delta=-0.01 (cache/WAF page)
+=== jsprobe8682 loop end Tue Dec 15 08:48:08 UTC 2026 ===
