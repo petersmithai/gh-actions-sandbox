@@ -6277,3 +6277,5 @@ hunt hunt8053.txt try14 -> 803B
 hunt hunt8154.txt try15 -> 803B
 hunt hunt8154b.txt try15 -> 803B
 hunt hunt8053.txt try15 -> 803B
+proxy api.allorigins.win -> 400 85B  
+proxy api.codetabs.com -> 521 16B  
