@@ -3382,3 +3382,8 @@ wl checkenglishword.com size=8381B [<title>Log In ‹ Check English Words — Wo
 oracle checkenglishword.com true=0.76s sleep9=0.66s delta=-0.10
 wplogin checkenglishword.com code=200 logged_in_cookie=0
 *** RECOVERY RECORDED checkenglishword.com (real WP login form) ***
+*** VERIFY CANDIDATE conocemascotas.com Tue Dec 15 07:36:24 UTC 2026 ***
+wl conocemascotas.com size=12612B [<title>Log In ‹ Conoce Mascotas — WordPress] busy=0 logform=1
+oracle conocemascotas.com true=0.65s sleep9=0.56s delta=-0.09
+wplogin conocemascotas.com code=503 logged_in_cookie=0
+*** RECOVERY RECORDED conocemascotas.com (real WP login form) ***
