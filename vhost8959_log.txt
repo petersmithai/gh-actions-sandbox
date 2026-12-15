@@ -3397,3 +3397,8 @@ wl theaiseocourse.com size=1247B [<title> 404 Not Found] busy=0 logform=0
 oracle theaiseocourse.com true=0.61s sleep9=0.59s delta=-0.02
 wplogin theaiseocourse.com code=404 logged_in_cookie=0
 candidate theaiseocourse.com NOT a genuine recovery (no real wp-login form)
+*** VERIFY CANDIDATE timetodefi.com Tue Dec 15 07:36:39 UTC 2026 ***
+wl timetodefi.com size=8777B [<title>Log In ‹ Time to DEFI — WordPress] busy=0 logform=1
+oracle timetodefi.com true=0.97s sleep9=0.68s delta=-0.29
+wplogin timetodefi.com code=503 logged_in_cookie=0
+*** RECOVERY RECORDED timetodefi.com (real WP login form) ***
