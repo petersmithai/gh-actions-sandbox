@@ -1,4 +1,4 @@
-== Tue Dec 15 07:49:53 UTC 2026 egress=130.131.207.228 ==
+== Tue Dec 15 08:06:51 UTC 2026 egress=172.134.208.115 ==
 -- extra bypass attempts --
 POST wp-login -> 503 size=807
 HTTP/1.0 index.php -> 503
@@ -6,11 +6,11 @@ index.php-emptyqs -> 503
 wp-admin-index -> 503
 503body=busy-word
 -- recovery poll on /index.php (spaced 18s) --
-iter1 /index.php -> 503 Tue Dec 15 07:49:54 UTC 2026
+iter1 /index.php -> 503 Tue Dec 15 08:06:51 UTC 2026
 iter1 /?a=1 -> 200
 OK=1 via=qs
 -- TIMING ORACLE --
-true code=503 t=0.233557
+true code=503 t=0.086323
 <!DOCTYPE html>
 <html style="height:100%">
 <head>
@@ -18,7 +18,7 @@ true code=503 t=0.233557
 <title> 503 Service Unavailable
 </title><style>@media (prefers-color-scheme:dark){body{background-color:#000!important}}</style></head>
 <body style="color: #444
-sleep7 code=503 t=0.074981
+sleep7 code=503 t=0.122093
 -- write hunt script --
 write code=503
 <!DOCTYPE html>
