@@ -1529,3 +1529,7 @@ iter70 Tue Dec 15 08:23:39 UTC 2026 q=140831B chal=0 <title>Homepage - Conor Mar
 *** JS RECOVERY CANDIDATE iter70 clear=1 changed=0 (marker 1156991B vs 1156991B) ***
 oracle true=0.42s sleep7=0.52s (clear=1)
 candidate rejected: no PHP execution delta=0.10 (cache/WAF page)
+iter71 Tue Dec 15 08:26:13 UTC 2026 q=140831B chal=0 <title>Homepage - Conor Martin idx=803B chal=0 marker=1156991B chalM=0 last=marker 2026-12-13T08:44:12+00:00
+*** JS RECOVERY CANDIDATE iter71 clear=1 changed=0 (marker 1156991B vs 1156991B) ***
+oracle true=0.44s sleep7=0.52s (clear=1)
+candidate rejected: no PHP execution delta=0.08 (cache/WAF page)
