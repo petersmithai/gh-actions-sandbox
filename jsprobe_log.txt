@@ -8205,3 +8205,6 @@ iter8 Wed Dec 16 06:17:04 UTC 2026 q=0B chal=0  idx=0B chal=0 marker=1157496B ch
 *** JS RECOVERY CANDIDATE iter8 clear=0 changed=1 (marker 1157496B vs 1157496B) ***
 oracle true=75.03s sleep7=75.04s (clear=0)
 hunt-trigger done 0B
+iter9 Wed Dec 16 07:29:07 UTC 2026 q=0B chal=0  idx=0B chal=0 marker=0B chalM=0 last=
+proxy api.allorigins.win -> 500 177B  <title>500 Internal Server Error
+proxy api.codetabs.com -> 521 16B  
