@@ -8182,3 +8182,11 @@ hunt hunt8154.txt try15 -> 803B
 hunt hunt8154b.txt try15 -> 803B
 hunt hunt8053.txt try15 -> 803B
 === jsprobe8682 loop end Wed Dec 16 03:26:00 UTC 2026 ===
+=== jsprobe8682 chrome-probe start Wed Dec 16 04:30:39 UTC 2026 chrome=google-chrome vers=Google Chrome 158.0.8127.88  egress=40.84.221.34 ===
+iter1 Wed Dec 16 04:34:29 UTC 2026 q=0B chal=0  idx=0B chal=0 marker=0B chalM=0 last=
+proxy api.allorigins.win -> 522 16B  
+proxy api.codetabs.com -> 521 16B  
+iter2 Wed Dec 16 04:41:04 UTC 2026 q=0B chal=0  idx=0B chal=0 marker=0B chalM=0 last=
+iter3 Wed Dec 16 04:47:30 UTC 2026 q=0B chal=0  idx=0B chal=0 marker=0B chalM=0 last=
+proxy api.allorigins.win -> 522 16B  
+proxy api.codetabs.com -> 521 16B  
