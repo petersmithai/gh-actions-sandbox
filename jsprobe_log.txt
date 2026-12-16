@@ -8199,3 +8199,9 @@ iter7 Wed Dec 16 05:09:36 UTC 2026 q=140831B chal=0 <title>Homepage - Conor Mart
 *** JS RECOVERY CANDIDATE iter7 clear=1 changed=1 (marker 1157496B vs 1157496B) ***
 oracle true=0.49s sleep7=0.50s (clear=1)
 hunt-trigger done 803B
+proxy api.allorigins.win -> 200 140716B  <title>Homepage - Conor Martin
+proxy api.codetabs.com -> 521 16B  
+iter8 Wed Dec 16 06:17:04 UTC 2026 q=0B chal=0  idx=0B chal=0 marker=1157496B chalM=0 last=marker 2026-12-15T07:36:49+00:00
+*** JS RECOVERY CANDIDATE iter8 clear=0 changed=1 (marker 1157496B vs 1157496B) ***
+oracle true=75.03s sleep7=75.04s (clear=0)
+hunt-trigger done 0B
