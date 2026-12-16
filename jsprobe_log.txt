@@ -8195,3 +8195,7 @@ iter5 Wed Dec 16 05:00:22 UTC 2026 q=0B chal=0  idx=0B chal=0 marker=0B chalM=0 
 proxy api.allorigins.win -> 522 16B  
 proxy api.codetabs.com -> 521 16B  
 iter6 Wed Dec 16 05:07:02 UTC 2026 q=0B chal=0  idx=0B chal=0 marker=0B chalM=0 last=
+iter7 Wed Dec 16 05:09:36 UTC 2026 q=140831B chal=0 <title>Homepage - Conor Martin idx=803B chal=0 marker=1157496B chalM=0 last=marker 2026-12-15T07:36:49+00:00
+*** JS RECOVERY CANDIDATE iter7 clear=1 changed=1 (marker 1157496B vs 1157496B) ***
+oracle true=0.49s sleep7=0.50s (clear=1)
+hunt-trigger done 803B
