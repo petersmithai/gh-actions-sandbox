@@ -16080,3 +16080,54 @@ hunt hunt8053.txt try14 -> 803B
 hunt hunt8154.txt try15 -> 803B
 hunt hunt8154b.txt try15 -> 803B
 hunt hunt8053.txt try15 -> 803B
+proxy api.allorigins.win -> 522 16B  
+proxy api.codetabs.com -> 521 16B  
+iter2 Thu Dec 17 06:53:50 UTC 2026 q=140831B chal=0 <title>Homepage - Conor Martin idx=803B chal=0 marker=1157496B chalM=0 last=marker 2026-12-15T07:36:49+00:00
+*** JS RECOVERY CANDIDATE iter2 clear=1 changed=1 (marker 1157496B vs 1157496B) ***
+oracle true=0.54s sleep7=0.63s (clear=1)
+hunt-trigger done 803B
+hunt hunt8154.txt try1 -> 803B
+hunt hunt8154b.txt try1 -> 803B
+hunt hunt8053.txt try1 -> 803B
+hunt hunt8154.txt try2 -> 803B
+hunt hunt8154b.txt try2 -> 803B
+hunt hunt8053.txt try2 -> 803B
+hunt hunt8154.txt try3 -> 803B
+hunt hunt8154b.txt try3 -> 803B
+hunt hunt8053.txt try3 -> 803B
+hunt hunt8154.txt try4 -> 803B
+hunt hunt8154b.txt try4 -> 803B
+hunt hunt8053.txt try4 -> 803B
+hunt hunt8154.txt try5 -> 803B
+hunt hunt8154b.txt try5 -> 803B
+hunt hunt8053.txt try5 -> 803B
+hunt hunt8154.txt try6 -> 803B
+hunt hunt8154b.txt try6 -> 803B
+hunt hunt8053.txt try6 -> 803B
+hunt hunt8154.txt try7 -> 803B
+hunt hunt8154b.txt try7 -> 803B
+hunt hunt8053.txt try7 -> 803B
+hunt hunt8154.txt try8 -> 803B
+hunt hunt8154b.txt try8 -> 803B
+hunt hunt8053.txt try8 -> 803B
+hunt hunt8154.txt try9 -> 803B
+hunt hunt8154b.txt try9 -> 803B
+hunt hunt8053.txt try9 -> 803B
+hunt hunt8154.txt try10 -> 803B
+hunt hunt8154b.txt try10 -> 803B
+hunt hunt8053.txt try10 -> 803B
+hunt hunt8154.txt try11 -> 803B
+hunt hunt8154b.txt try11 -> 803B
+hunt hunt8053.txt try11 -> 803B
+hunt hunt8154.txt try12 -> 803B
+hunt hunt8154b.txt try12 -> 803B
+hunt hunt8053.txt try12 -> 803B
+hunt hunt8154.txt try13 -> 803B
+hunt hunt8154b.txt try13 -> 803B
+hunt hunt8053.txt try13 -> 803B
+hunt hunt8154.txt try14 -> 803B
+hunt hunt8154b.txt try14 -> 803B
+hunt hunt8053.txt try14 -> 803B
+hunt hunt8154.txt try15 -> 803B
+hunt hunt8154b.txt try15 -> 803B
+hunt hunt8053.txt try15 -> 803B
