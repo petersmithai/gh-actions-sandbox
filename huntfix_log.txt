@@ -2576,3 +2576,15 @@ marker=1139312B last=marker 2026-12-15T07:36:49+00:00
 iter132 Thu Dec 17 21:56:27 UTC 2026 /?cb -> 503 807B [] waf=0 | /index.php?cb -> 503 807B [] waf=0
 marker=1139312B last=marker 2026-12-15T07:36:49+00:00
 === huntfix loop end Thu Dec 17 21:58:59 UTC 2026 iters=132 ===
+=== huntfix start Thu Dec 17 21:59:19 UTC 2026 chrome=google-chrome vers=Google Chrome 159.0.8154.58  egress=3.41.210.138 ===
+iter1 Thu Dec 17 21:59:24 UTC 2026 /?cb -> 200 12004B [] waf=1 | /index.php?cb -> 200 12013B [] waf=1
+WAF challenge on curl egress; resolving with headless Chrome (fact 8757)
+chrome timeout rc=124; hard-killing stuck chrome
+chrome /?cb -> 0B waf=0 
+marker=12021B last=
+iter2 Thu Dec 17 22:03:36 UTC 2026 /?cb -> 200 11990B [] waf=1 | /index.php?cb -> 200 11998B [] waf=1
+WAF challenge repeated; skip headless Chrome this iter (remaining skip=1)
+marker=12051B last=
+iter3 Thu Dec 17 22:06:06 UTC 2026 /?cb -> 200 12085B [] waf=1 | /index.php?cb -> 200 12095B [] waf=1
+WAF challenge repeated; skip headless Chrome this iter (remaining skip=0)
+marker=12102B last=
