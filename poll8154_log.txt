@@ -188,3 +188,192 @@ fetch hunt8154 try9 -> 200 11972
 fetch hunt8154 try10 -> 200 12001
 fetch hunt8154 try11 -> 200 12098
 fetch hunt8154 try12 -> 200 11993
+iter4 Thu Dec 17 19:08:56 UTC 2026 q=200 sz=11995 [] idx=200 sz2=11972 [] marker=12002
+*** MARKER CHANGED 11992 -> 12002 ***
+*** DYNAMIC RECOVERED iter4 Thu Dec 17 19:08:56 UTC 2026 ***
+oracle-true -> 200 t=0.246946 sz=12022
+oracle-sleep7 -> 200 t=0.240434 sz=12026
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <script nonce="rJAsgaqLJ/r5wBDkTrDpeg==">
+      (function(){
+          setTimeout(function(){
+              window.location.reload();
+          }, 5000);
+      }())
+  </script>
+  <link rel="icon" href="data:,">
+  <title>One moment, please...</title>
+  <style non
+hunt-trigger -> 200 sz=12274 t=0.255858
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <script nonce="AKZAcAlFFKXYzGxcg+VPaw==">
+      (function(){
+          setTimeout(function(){
+              window.location.reload();
+          }, 5000);
+      }())
+  </script>
+  <link rel="icon" href="data:,">
+  <title>One moment, please...</title>
+  <style nonce="AKZAcAlFFKXYzGxcg+VPaw==">
+.spinner {
+    -webkit-animation: spin 1s ease-out;
+    animation: spin 1s ease-out;
+}
+@keyframes spin {
+    0% {
+        -webkit-transform: rotate(0deg);
+        -moz-transform: rotate(0deg);
+        -ms-transform: rotate(0deg);
+        -o-transform: rotate(0deg);
+        transform: rotate(0deg);
+    }
+    100% {
+        -webkit-transform: rotate(360deg);
+        -m
+fetch hunt8154 try1 -> 200 12022
+fetch hunt8154 try2 -> 200 12023
+fetch hunt8154 try3 -> 200 11988
+fetch hunt8154 try4 -> 200 12017
+fetch hunt8154 try5 -> 200 12047
+fetch hunt8154 try6 -> 200 12067
+fetch hunt8154 try7 -> 200 12048
+fetch hunt8154 try8 -> 200 12036
+fetch hunt8154 try9 -> 200 12053
+fetch hunt8154 try10 -> 200 12026
+fetch hunt8154 try11 -> 200 12042
+fetch hunt8154 try12 -> 200 12073
+iter5 Thu Dec 17 19:15:23 UTC 2026 q=200 sz=12006 [] idx=200 sz2=12007 [] marker=12111
+*** MARKER CHANGED 11992 -> 12111 ***
+*** DYNAMIC RECOVERED iter5 Thu Dec 17 19:15:23 UTC 2026 ***
+oracle-true -> 200 t=0.232763 sz=12131
+oracle-sleep7 -> 200 t=0.220719 sz=12135
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <script nonce="3NBUjcq1u9ET/QGI2aP9pQ==">
+      (function(){
+          setTimeout(function(){
+              window.location.reload();
+          }, 5000);
+      }())
+  </script>
+  <link rel="icon" href="data:,">
+  <title>One moment, please...</title>
+  <style non
+hunt-trigger -> 200 sz=12242 t=0.229170
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <script nonce="B+MO25Mytj7nBRoXqGzgKQ==">
+      (function(){
+          setTimeout(function(){
+              window.location.reload();
+          }, 5000);
+      }())
+  </script>
+  <link rel="icon" href="data:,">
+  <title>One moment, please...</title>
+  <style nonce="B+MO25Mytj7nBRoXqGzgKQ==">
+.spinner {
+    -webkit-animation: spin 1s ease-out;
+    animation: spin 1s ease-out;
+}
+@keyframes spin {
+    0% {
+        -webkit-transform: rotate(0deg);
+        -moz-transform: rotate(0deg);
+        -ms-transform: rotate(0deg);
+        -o-transform: rotate(0deg);
+        transform: rotate(0deg);
+    }
+    100% {
+        -webkit-transform: rotate(360deg);
+        -m
+fetch hunt8154 try1 -> 200 12088
+fetch hunt8154 try2 -> 200 12097
+fetch hunt8154 try3 -> 200 12048
+fetch hunt8154 try4 -> 200 12092
+fetch hunt8154 try5 -> 200 12032
+fetch hunt8154 try6 -> 200 12077
+fetch hunt8154 try7 -> 200 12128
+fetch hunt8154 try8 -> 200 12058
+fetch hunt8154 try9 -> 200 12083
+fetch hunt8154 try10 -> 200 12071
+fetch hunt8154 try11 -> 200 12016
+fetch hunt8154 try12 -> 200 12068
+iter6 Thu Dec 17 19:21:49 UTC 2026 q=200 sz=12091 [] idx=200 sz2=12092 [] marker=12122
+*** MARKER CHANGED 11992 -> 12122 ***
+*** DYNAMIC RECOVERED iter6 Thu Dec 17 19:21:49 UTC 2026 ***
+oracle-true -> 200 t=0.247127 sz=12142
+oracle-sleep7 -> 200 t=0.246642 sz=12136
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <script nonce="R2YTz879e6/YLdcPmCX+pA==">
+      (function(){
+          setTimeout(function(){
+              window.location.reload();
+          }, 5000);
+      }())
+  </script>
+  <link rel="icon" href="data:,">
+  <title>One moment, please...</title>
+  <style non
+hunt-trigger -> 200 sz=12197 t=0.228552
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <script nonce="EOreBk1/g7WIt+EwoMzoEw==">
+      (function(){
+          setTimeout(function(){
+              window.location.reload();
+          }, 5000);
+      }())
+  </script>
+  <link rel="icon" href="data:,">
+  <title>One moment, please...</title>
+  <style nonce="EOreBk1/g7WIt+EwoMzoEw==">
+.spinner {
+    -webkit-animation: spin 1s ease-out;
+    animation: spin 1s ease-out;
+}
+@keyframes spin {
+    0% {
+        -webkit-transform: rotate(0deg);
+        -moz-transform: rotate(0deg);
+        -ms-transform: rotate(0deg);
+        -o-transform: rotate(0deg);
+        transform: rotate(0deg);
+    }
+    100% {
+        -webkit-transform: rotate(360deg);
+        -m
+fetch hunt8154 try1 -> 200 12088
+fetch hunt8154 try2 -> 200 12032
+fetch hunt8154 try3 -> 200 12038
+fetch hunt8154 try4 -> 200 11961
+fetch hunt8154 try5 -> 000 0
+fetch hunt8154 try6 -> 000 0
+fetch hunt8154 try7 -> 000 0
+fetch hunt8154 try8 -> 000 0
+fetch hunt8154 try9 -> 000 0
+fetch hunt8154 try10 -> 000 0
+fetch hunt8154 try11 -> 000 0
+fetch hunt8154 try12 -> 000 0
