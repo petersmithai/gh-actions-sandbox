@@ -774,3 +774,4 @@ fetch hunt8154 try9 -> 000 0
 fetch hunt8154 try10 -> 000 0
 fetch hunt8154 try11 -> 000 0
 fetch hunt8154 try12 -> 000 0
+=== poll8154 end Fri Dec 18 22:47:18 UTC 2026 iters=93 ===
