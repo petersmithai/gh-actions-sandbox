@@ -15252,3 +15252,21 @@ wl theaiseocourse.com size=1247B [<title> 404 Not Found] busy=0 logform=0
 oracle theaiseocourse.com true=0.47s sleep9=0.54s delta=0.07
 wplogin theaiseocourse.com code=404 logged_in_cookie=0
 candidate theaiseocourse.com NOT a genuine recovery (no real wp-login form)
+--- cycle27 Sat Dec 19 13:02:28 UTC 2026 ---
+vhost=conormartin.com i=27 Sat Dec 19 13:02:28 UTC 2026 chrome=803B [<title> 503 Service Unavailable] curl=503/807B flags=[BUSY,503,cBUSY,c503,]
+vhost=oneminuteenglish.org i=27 Sat Dec 19 13:02:35 UTC 2026 chrome=803B [<title> 503 Service Unavailable] curl=503/807B flags=[BUSY,503,cBUSY,c503,]
+vhost=carryonremotely.com i=27 Sat Dec 19 13:02:42 UTC 2026 chrome=803B [<title> 503 Service Unavailable] curl=503/807B flags=[BUSY,503,cBUSY,c503,]
+vhost=conocemascotas.com i=27 Sat Dec 19 13:02:49 UTC 2026 chrome=803B [<title> 503 Service Unavailable] curl=503/807B flags=[BUSY,503,cBUSY,c503,]
+vhost=voiceagenthq.com i=27 Sat Dec 19 13:02:55 UTC 2026 chrome=803B [<title> 503 Service Unavailable] curl=503/807B flags=[BUSY,503,cBUSY,c503,]
+vhost=checkenglishword.com i=27 Sat Dec 19 13:03:02 UTC 2026 chrome=803B [<title> 503 Service Unavailable] curl=503/807B flags=[BUSY,503,cBUSY,c503,]
+vhost=timetodefi.com i=27 Sat Dec 19 13:03:09 UTC 2026 chrome=803B [<title> 503 Service Unavailable] curl=503/807B flags=[BUSY,503,cBUSY,c503,]
+vhost=housetriumph.com i=27 Sat Dec 19 13:03:16 UTC 2026 chrome=803B [<title> 503 Service Unavailable] curl=503/807B flags=[BUSY,503,cBUSY,c503,]
+vhost=theaiseocourse.com i=27 Sat Dec 19 13:03:25 UTC 2026 chrome=55133B [<title>Stan] curl=302/771B flags=[]
+*** CANDIDATE theaiseocourse.com chrome=55133B curl=302/771B <title>Stan ***
+vhost=aitoolsatwork.com i=27 Sat Dec 19 13:03:31 UTC 2026 chrome=1247B [<title> 404 Not Found] curl=404/1251B flags=[]
+marker 1139312B last=2026-12-15T07:36:49
+*** VERIFY CANDIDATE theaiseocourse.com Sat Dec 19 13:03:38 UTC 2026 ***
+wl theaiseocourse.com size=1247B [<title> 404 Not Found] busy=0 logform=0
+oracle theaiseocourse.com true=0.49s sleep9=0.52s delta=0.03
+wplogin theaiseocourse.com code=404 logged_in_cookie=0
+candidate theaiseocourse.com NOT a genuine recovery (no real wp-login form)
