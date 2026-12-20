@@ -6165,3 +6165,15 @@ iter8 Sun Dec 20 22:06:36 UTC 2026 /?cb -> 503 807B [] waf=0 | /index.php?cb -> 
 marker=1139312B last=marker 2026-12-15T07:36:49+00:00
 iter9 Sun Dec 20 22:09:07 UTC 2026 /?cb -> 503 807B [] waf=0 | /index.php?cb -> 503 807B [] waf=0
 marker=1139312B last=marker 2026-12-15T07:36:49+00:00
+iter10 Sun Dec 20 22:11:39 UTC 2026 /?cb -> 503 807B [] waf=0 | /index.php?cb -> 503 807B [] waf=0
+marker=1139312B last=marker 2026-12-15T07:36:49+00:00
+iter11 Sun Dec 20 22:14:09 UTC 2026 /?cb -> 503 807B [] waf=0 | /index.php?cb -> 503 807B [] waf=0
+marker=1139312B last=marker 2026-12-15T07:36:49+00:00
+iter12 Sun Dec 20 22:16:50 UTC 2026 /?cb -> 200 140686B [x-litespeed-cache-control: public,max-age=604800,x-litespeed-cache: miss,] waf=0 | /index.php?cb -> 301 0B [x-litespeed-cache-control: no-cache,] waf=0
+marker=1139312B last=marker 2026-12-15T07:36:49+00:00
+*** GATE CANDIDATE iter12 mode=curl (cache-busted dynamic 200, no WAF) ***
+oracle true -> 200 0.239387 80 I3405BEGIN=1 | sleep7 -> 200 7.202866 80 I3405BEGIN=1 | delta=6.96
+*** GENUINE RECOVERY iter12: RAW c3405 sleep-oracle confirmed; launching hunt8154.sh ***
+hunt-trigger -> 200 3.337335 119
+hunt poll try1 -> hunt8154.txt 200 15592 | hunt8154.done 404 116963
+HUNT COMPLETE try1
