@@ -8863,3 +8863,27 @@ oracle true -> 200 0.195990 80 I3405BEGIN=1 | sleep7 -> 200 7.178717 80 I3405BEG
 hunt-trigger -> 200 2.297225 119
 hunt poll try1 -> hunt8154.txt 200 17283 | hunt8154.done 404 116963
 HUNT COMPLETE try1
+iter16 Mon Dec 21 15:09:08 UTC 2026 /?cb -> 200 140716B [x-litespeed-cache-control: public,max-age=604800,x-litespeed-cache: miss,] waf=0 | /index.php?cb -> 301 0B [x-litespeed-cache-control: no-cache,] waf=0
+marker=1448715B last=marker 2026-12-21T15:08:05+00:00
+*** GATE CANDIDATE iter16 mode=curl (cache-busted dynamic 200, no WAF) ***
+oracle true -> 200 0.201545 80 I3405BEGIN=1 | sleep7 -> 200 7.216793 80 I3405BEGIN=1 | delta=7.02
+*** GENUINE RECOVERY iter16: RAW c3405 sleep-oracle confirmed; launching hunt8154.sh ***
+hunt-trigger -> 200 2.148729 119
+hunt poll try1 -> hunt8154.txt 200 17283 | hunt8154.done 404 116963
+HUNT COMPLETE try1
+iter17 Mon Dec 21 15:12:07 UTC 2026 /?cb -> 200 140716B [x-litespeed-cache-control: public,max-age=604800,x-litespeed-cache: miss,] waf=0 | /index.php?cb -> 301 0B [x-litespeed-cache-control: no-cache,] waf=0
+marker=1450485B last=marker 2026-12-21T15:11:34+00:00
+*** GATE CANDIDATE iter17 mode=curl (cache-busted dynamic 200, no WAF) ***
+oracle true -> 200 0.195921 80 I3405BEGIN=1 | sleep7 -> 200 7.160026 80 I3405BEGIN=1 | delta=6.96
+*** GENUINE RECOVERY iter17: RAW c3405 sleep-oracle confirmed; launching hunt8154.sh ***
+hunt-trigger -> 200 2.063304 119
+hunt poll try1 -> hunt8154.txt 200 17283 | hunt8154.done 404 116963
+HUNT COMPLETE try1
+iter18 Mon Dec 21 15:15:08 UTC 2026 /?cb -> 200 140712B [x-litespeed-cache-control: public,max-age=604800,x-litespeed-cache: miss,] waf=0 | /index.php?cb -> 301 0B [x-litespeed-cache-control: no-cache,] waf=0
+marker=1452255B last=marker 2026-12-21T15:15:02+00:00
+*** GATE CANDIDATE iter18 mode=curl (cache-busted dynamic 200, no WAF) ***
+oracle true -> 200 0.168045 80 I3405BEGIN=1 | sleep7 -> 200 7.186763 80 I3405BEGIN=1 | delta=7.02
+*** GENUINE RECOVERY iter18: RAW c3405 sleep-oracle confirmed; launching hunt8154.sh ***
+hunt-trigger -> 200 2.189767 119
+hunt poll try1 -> hunt8154.txt 200 17283 | hunt8154.done 404 116963
+HUNT COMPLETE try1
