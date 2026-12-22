@@ -12278,3 +12278,15 @@ hunt-trigger -> 200 1.983317 119
 hunt poll try1 -> hunt8154.txt 200 17283 | hunt8154.done 404 116963
 HUNT COMPLETE try1
 === huntfix loop end Tue Dec 22 12:30:08 UTC 2026 iters=110 ===
+=== huntfix start Tue Dec 22 12:30:26 UTC 2026 chrome=google-chrome vers=Google Chrome 159.0.8154.58  egress=48.221.155.227 ===
+iter1 Tue Dec 22 12:30:26 UTC 2026 /?cb -> 200 12106B [] waf=1 | /index.php?cb -> 200 12115B [] waf=1
+WAF challenge on curl egress; resolving with headless Chrome (fact 8757)
+chrome timeout rc=124; hard-killing stuck chrome
+chrome /?cb -> 0B waf=0 
+marker=12152B last=
+iter2 Tue Dec 22 12:34:33 UTC 2026 /?cb -> 200 12140B [] waf=1 | /index.php?cb -> 200 12150B [] waf=1
+WAF challenge repeated; skip headless Chrome this iter (remaining skip=1)
+marker=12157B last=
+iter3 Tue Dec 22 12:37:03 UTC 2026 /?cb -> 200 12051B [] waf=1 | /index.php?cb -> 200 12060B [] waf=1
+WAF challenge repeated; skip headless Chrome this iter (remaining skip=0)
+marker=12067B last=
