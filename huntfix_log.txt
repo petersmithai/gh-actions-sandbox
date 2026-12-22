@@ -12681,3 +12681,15 @@ chrome timeout rc=124; hard-killing stuck chrome
 chrome /?cb -> 0B waf=0 
 marker=12092B last=
 === huntfix loop end Tue Dec 22 18:03:58 UTC 2026 iters=109 ===
+=== huntfix start Tue Dec 22 18:04:16 UTC 2026 chrome=google-chrome vers=Google Chrome 159.0.8154.58  egress=20.221.79.27 ===
+iter1 Tue Dec 22 18:04:19 UTC 2026 /?cb -> 200 11963B [] waf=1 | /index.php?cb -> 200 12115B [] waf=1
+WAF challenge on curl egress; resolving with headless Chrome (fact 8757)
+chrome timeout rc=124; hard-killing stuck chrome
+chrome /?cb -> 0B waf=0 
+marker=12071B last=
+iter2 Tue Dec 22 18:08:25 UTC 2026 /?cb -> 200 12105B [] waf=1 | /index.php?cb -> 200 12114B [] waf=1
+WAF challenge repeated; skip headless Chrome this iter (remaining skip=1)
+marker=12121B last=
+iter3 Tue Dec 22 18:10:55 UTC 2026 /?cb -> 200 12065B [] waf=1 | /index.php?cb -> 200 12075B [] waf=1
+WAF challenge repeated; skip headless Chrome this iter (remaining skip=0)
+marker=12046B last=
