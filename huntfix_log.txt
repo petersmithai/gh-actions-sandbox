@@ -29717,3 +29717,4 @@ marker=12095B last=
 iter108 Sun Dec 27 14:11:42 UTC 2026 /?cb -> 200 12125B [] waf=1 | /index.php?cb -> 200 12133B [] waf=1
 WAF challenge repeated; skip headless Chrome this iter (remaining skip=0)
 marker=12141B last=
+=== huntfix loop end Sun Dec 27 14:14:14 UTC 2026 iters=108 ===
