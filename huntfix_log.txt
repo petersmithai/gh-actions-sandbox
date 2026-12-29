@@ -37985,3 +37985,14 @@ marker=12137B last=
 iter6 Tue Dec 29 21:54:37 UTC 2026 /?cb -> 200 12060B [] waf=1 | /index.php?cb -> 200 12069B [] waf=1
 WAF challenge repeated; skip headless Chrome this iter (remaining skip=0)
 marker=12076B last=
+iter7 Tue Dec 29 21:57:09 UTC 2026 /?cb -> 200 12094B [] waf=1 | /index.php?cb -> 200 12103B [] waf=1
+WAF challenge on curl egress; resolving with headless Chrome (fact 8757)
+chrome timeout rc=124; hard-killing stuck chrome
+chrome /?cb -> 0B waf=0 
+marker=12107B last=
+iter8 Tue Dec 29 22:01:15 UTC 2026 /?cb -> 200 12121B [] waf=1 | /index.php?cb -> 200 12129B [] waf=1
+WAF challenge repeated; skip headless Chrome this iter (remaining skip=1)
+marker=12137B last=
+iter9 Tue Dec 29 22:03:46 UTC 2026 /?cb -> 200 12105B [] waf=1 | /index.php?cb -> 200 12113B [] waf=1
+WAF challenge repeated; skip headless Chrome this iter (remaining skip=0)
+marker=12122B last=
