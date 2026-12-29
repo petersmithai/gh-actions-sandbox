@@ -35325,3 +35325,24 @@ oracle true -> 200 6.101086 80 I3405BEGIN=1 | sleep7 -> 200 13.618804 80 I3405BE
 hunt-trigger -> 200 7.194765 119
 hunt poll try1 -> hunt8154.txt 200 17283 | hunt8154.done 404 116963
 HUNT COMPLETE try1
+iter49 Tue Dec 29 01:53:44 UTC 2026 /?cb -> 200 140731B [x-litespeed-cache-control: public,max-age=604800,x-litespeed-cache: miss,] waf=0 | /index.php?cb -> 301 0B [x-litespeed-cache-control: no-cache,] waf=0
+marker=6432971B last=marker 2026-12-29T01:53:28+00:00
+*** GATE CANDIDATE iter49 mode=curl (cache-busted dynamic 200, no WAF) ***
+oracle true -> 200 6.602048 80 I3405BEGIN=1 | sleep7 -> 200 13.616007 80 I3405BEGIN=1 | delta=7.01
+*** GENUINE RECOVERY iter49: RAW c3405 sleep-oracle confirmed; launching hunt8154.sh ***
+hunt-trigger -> 200 7.399044 119
+hunt poll try1 -> hunt8154.txt 200 17283 | hunt8154.done 404 116963
+HUNT COMPLETE try1
+iter50 Tue Dec 29 01:57:18 UTC 2026 /?cb -> 200 140731B [x-litespeed-cache-control: public,max-age=604800,x-litespeed-cache: miss,] waf=0 | /index.php?cb -> 301 0B [x-litespeed-cache-control: no-cache,] waf=0
+marker=6434236B last=marker 2026-12-29T01:56:36+00:00
+*** GATE CANDIDATE iter50 mode=curl (cache-busted dynamic 200, no WAF) ***
+oracle true -> 200 4.474155 80 I3405BEGIN=1 | sleep7 -> 200 13.162114 80 I3405BEGIN=1 | delta=8.69
+*** GENUINE RECOVERY iter50: RAW c3405 sleep-oracle confirmed; launching hunt8154.sh ***
+hunt-trigger -> 200 7.121492 119
+hunt poll try1 -> hunt8154.txt 200 17283 | hunt8154.done 404 116963
+HUNT COMPLETE try1
+iter51 Tue Dec 29 02:00:56 UTC 2026 /?cb -> 200 140731B [x-litespeed-cache-control: public,max-age=604800,x-litespeed-cache: miss,] waf=0 | /index.php?cb -> 301 0B [x-litespeed-cache-control: no-cache,] waf=0
+marker=6435501B last=marker 2026-12-29T01:59:53+00:00
+*** GATE CANDIDATE iter51 mode=curl (cache-busted dynamic 200, no WAF) ***
+oracle true -> 200 5.095321 80 I3405BEGIN=1 | sleep7 -> 200 7.117313 80 I3405BEGIN=1 | delta=2.02
+candidate rejected: no RAW c3405 PHP execution oracle (delta=2.02)
